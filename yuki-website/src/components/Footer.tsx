@@ -4,16 +4,16 @@ export default function Footer() {
   return (
     <footer className="border-t-2 border-yuki-border bg-yuki-surface/30">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        {/* ASCII art divider */}
-        <div className="mb-8 text-center font-mono text-[10px] text-yuki-border select-none">
-          ═══════════════════════════════════════════════════════════════════
+        {/* Decorative divider */}
+        <div className="mb-8 text-center font-mono text-xs text-yuki-border select-none">
+          ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <Link href="/" className="font-mono text-sm font-bold text-yuki-green phosphor">
-              ▌ YUKI.ide
+            <Link href="/" className="font-mono text-sm font-bold text-yuki-accent lcd-glow">
+              ★ YUKI.ide
             </Link>
             <p className="mt-2 font-mono text-xs text-yuki-muted">
               &gt; Zero-dep terminal editor.
@@ -24,23 +24,23 @@ export default function Footer() {
 
           {/* Product */}
           <div>
-            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-green">
-              ┌─ PRODUCT
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-accent">
+              ◆ PRODUCT
             </h3>
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-2 space-y-1.5">
               <li>
-                <Link href="/docs/getting-started" className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors">
-                  ├─ Getting Started
+                <Link href="/docs/getting-started" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → Getting Started
                 </Link>
               </li>
               <li>
-                <Link href="/docs/features" className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors">
-                  ├─ Features
+                <Link href="/docs/features" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → Features
                 </Link>
               </li>
               <li>
-                <Link href="/docs/keybindings" className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors">
-                  └─ Keybindings
+                <Link href="/docs/keybindings" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → Keybindings
                 </Link>
               </li>
             </ul>
@@ -48,23 +48,23 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-green">
-              ┌─ RESOURCES
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-accent">
+              ◆ RESOURCES
             </h3>
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-2 space-y-1.5">
               <li>
-                <Link href="/docs/extensions" className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors">
-                  ├─ Extensions
+                <Link href="/docs/extensions" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → Extensions
                 </Link>
               </li>
               <li>
-                <Link href="/docs/configuration" className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors">
-                  ├─ Configuration
+                <Link href="/docs/configuration" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → Configuration
                 </Link>
               </li>
               <li>
-                <Link href="/docs/cli" className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors">
-                  └─ CLI Reference
+                <Link href="/docs/cli" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → CLI Reference
                 </Link>
               </li>
             </ul>
@@ -72,18 +72,18 @@ export default function Footer() {
 
           {/* Community */}
           <div>
-            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-green">
-              ┌─ COMMUNITY
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-accent">
+              ◆ COMMUNITY
             </h3>
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-2 space-y-1.5">
               <li>
                 <a
                   href="https://github.com/the-priyankaa/YUKI-ide"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors"
+                  className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors"
                 >
-                  ├─ GitHub
+                  → GitHub
                 </a>
               </li>
               <li>
@@ -91,9 +91,9 @@ export default function Footer() {
                   href="https://github.com/the-priyankaa/YUKI-ide/issues"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-yuki-muted hover:text-yuki-green transition-colors"
+                  className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors"
                 >
-                  └─ Report Issues
+                  → Report Issues
                 </a>
               </li>
             </ul>
@@ -101,7 +101,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 border-t border-yuki-border pt-4 text-center font-mono text-[10px] text-yuki-border">
-          ── Built with Python stdlib. Zero dependencies. All the way down. ──
+          ★ Built with Python stdlib. Zero dependencies. All the way down. ★
         </div>
       </div>
     </footer>

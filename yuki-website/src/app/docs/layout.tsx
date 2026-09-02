@@ -45,25 +45,23 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         <nav className="sticky top-20 space-y-6">
           {docSections.map((section) => (
             <div key={section.title}>
-              <h4 className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-yuki-green">
-                ┌─ {section.title}
+              <h4 className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-yuki-accent">
+                ◆ {section.title}
               </h4>
               <ul className="space-y-0.5">
-                {section.items.map((item, i) => {
+                {section.items.map((item) => {
                   const active = pathname === item.href;
-                  const isLast = i === section.items.length - 1;
-                  const prefix = isLast ? "└" : "├";
                   return (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className={`block px-2 py-1 font-mono text-xs transition-colors ${
+                        className={`block px-3 py-1.5 font-mono text-xs transition-all rounded-lg ${
                           active
-                            ? "text-yuki-green phosphor bg-yuki-surface"
-                            : "text-yuki-muted hover:text-yuki-green"
+                            ? "text-yuki-bg bg-yuki-accent font-bold shadow-[0_0_10px_var(--glow)]"
+                            : "text-yuki-muted hover:text-yuki-accent hover:bg-yuki-surface"
                         }`}
                       >
-                        {active ? `▶ ${item.label}` : `${prefix}─ ${item.label}`}
+                        {active ? `▶ ${item.label}` : item.label}
                       </Link>
                     </li>
                   );

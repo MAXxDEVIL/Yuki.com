@@ -18,50 +18,52 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* ===== DARK THEME (default) — Retro Terminal ===== */
+/* ===== DARK THEME — Game Boy Purple ===== */
 :root {
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --surface-high: #1a1a1a;
-  --border: #2a2a2a;
-  --fg: #33ff33;
-  --muted: #1a8a1a;
-  --accent: #33ff33;
-  --accent-hover: #44ff44;
-  --green: #33ff33;
-  --purple: #ff33ff;
-  --pink: #ff33aa;
-  --orange: #ffaa33;
-  --glow: rgba(51, 255, 51, 0.15);
-  --glow-strong: rgba(51, 255, 51, 0.3);
-  --scanline: rgba(0, 0, 0, 0.15);
-  --code-bg: #0d0d0d;
-  --scrollbar-track: #0a0a0a;
-  --scrollbar-thumb: #2a2a2a;
-  --scrollbar-hover: #3a3a3a;
+  --bg: #1a1025;
+  --surface: #231533;
+  --surface-high: #2d1e40;
+  --border: #4a3566;
+  --fg: #e0d4f5;
+  --muted: #8b73a8;
+  --accent: #00d4aa;
+  --accent-hover: #00f5c4;
+  --green: #00d4aa;
+  --purple: #c77dff;
+  --pink: #ff6bcb;
+  --orange: #ffb347;
+  --glow: rgba(0, 212, 170, 0.2);
+  --glow-strong: rgba(0, 212, 170, 0.4);
+  --lcd-glow: rgba(0, 212, 170, 0.05);
+  --scanline: rgba(0, 0, 0, 0.12);
+  --code-bg: #1e1230;
+  --scrollbar-track: #1a1025;
+  --scrollbar-thumb: #4a3566;
+  --scrollbar-hover: #5e4580;
 }
 
-/* ===== LIGHT THEME — Retro Paper ===== */
+/* ===== LIGHT THEME — Game Boy Pocket Silver ===== */
 .light {
-  --bg: #f5f0e6;
-  --surface: #ebe6d9;
-  --surface-high: #ddd8c9;
-  --border: #c4bfae;
-  --fg: #1a1a0a;
-  --muted: #5a5a3a;
-  --accent: #006600;
-  --accent-hover: #008800;
-  --green: #006600;
-  --purple: #880088;
-  --pink: #cc0066;
-  --orange: #cc6600;
-  --glow: rgba(0, 102, 0, 0.08);
-  --glow-strong: rgba(0, 102, 0, 0.15);
+  --bg: #e8e4ec;
+  --surface: #d8d2de;
+  --surface-high: #cdc6d6;
+  --border: #a89bb8;
+  --fg: #2d1e40;
+  --muted: #6b5a80;
+  --accent: #007755;
+  --accent-hover: #009970;
+  --green: #007755;
+  --purple: #7b2d9e;
+  --pink: #cc3388;
+  --orange: #cc8800;
+  --glow: rgba(0, 119, 85, 0.1);
+  --glow-strong: rgba(0, 119, 85, 0.2);
+  --lcd-glow: transparent;
   --scanline: transparent;
-  --code-bg: #e8e3d6;
-  --scrollbar-track: #f5f0e6;
-  --scrollbar-thumb: #c4bfae;
-  --scrollbar-hover: #a8a394;
+  --code-bg: #ddd8e6;
+  --scrollbar-track: #e8e4ec;
+  --scrollbar-thumb: #a89bb8;
+  --scrollbar-hover: #8a7da0;
 }
 
 html {
@@ -74,10 +76,10 @@ body {
   font-family: var(--font-sans), "Courier New", monospace;
 }
 
-/* ===== CRT / RETRO EFFECTS ===== */
+/* ===== GAME BOY / LCD EFFECTS ===== */
 
-/* Scanline overlay */
-.crt-overlay {
+/* LCD scanline overlay */
+.lcd-overlay {
   pointer-events: none;
   position: fixed;
   inset: 0;
@@ -87,20 +89,28 @@ body {
     var(--scanline) 0px,
     var(--scanline) 1px,
     transparent 1px,
-    transparent 3px
+    transparent 4px
   );
 }
 
-/* Phosphor text glow */
-.phosphor {
-  text-shadow: 0 0 5px var(--glow), 0 0 10px var(--glow);
+/* LCD pixel grid effect */
+.lcd-grid {
+  background-image:
+    linear-gradient(var(--scanline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--scanline) 1px, transparent 1px);
+  background-size: 4px 4px;
 }
 
-.phosphor-strong {
-  text-shadow: 0 0 7px var(--glow-strong), 0 0 15px var(--glow), 0 0 25px var(--glow);
+/* Phosphor / LCD text glow */
+.lcd-glow {
+  text-shadow: 0 0 8px var(--glow), 0 0 16px var(--lcd-glow);
 }
 
-/* Terminal cursor blink */
+.lcd-glow-strong {
+  text-shadow: 0 0 10px var(--glow-strong), 0 0 20px var(--glow), 0 0 30px var(--lcd-glow);
+}
+
+/* Cursor blink */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
@@ -110,31 +120,32 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-/* CRT flicker (subtle) */
-@keyframes flicker {
-  0% { opacity: 0.97; }
-  5% { opacity: 0.95; }
-  10% { opacity: 0.98; }
-  15% { opacity: 0.96; }
+/* Subtle LCD flicker */
+@keyframes lcd-flicker {
+  0% { opacity: 0.98; }
+  10% { opacity: 0.96; }
   20% { opacity: 0.99; }
+  30% { opacity: 0.97; }
+  50% { opacity: 0.98; }
+  70% { opacity: 0.96; }
   100% { opacity: 0.98; }
 }
 
-.crt-flicker {
-  animation: flicker 8s infinite;
+.lcd-flicker {
+  animation: lcd-flicker 6s infinite;
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #33ff33, #ff33ff, #33ff33);
+  background: linear-gradient(135deg, #00d4aa, #c77dff, #ff6bcb);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 8px var(--glow));
+  filter: drop-shadow(0 0 10px var(--glow));
 }
 
 .light .gradient-text {
-  background: linear-gradient(135deg, #006600, #880088, #006600);
+  background: linear-gradient(135deg, #007755, #7b2d9e, #cc3388);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -143,27 +154,32 @@ body {
 
 /* Glow effect */
 .glow {
-  box-shadow: 0 0 15px var(--glow), inset 0 0 15px rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--border);
+  box-shadow: 0 0 20px var(--glow), inset 0 0 20px var(--lcd-glow);
+  border: 2px solid var(--border);
 }
 
 .light .glow {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border: 2px solid var(--border);
 }
 
-/* Terminal window styling */
+/* ===== GAME BOY UI COMPONENTS ===== */
+
+/* Terminal / Screen window */
 .terminal-window {
   background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 0;
+  border: 3px solid var(--border);
+  border-radius: 8px;
   overflow: hidden;
   font-family: var(--font-mono), "Courier New", monospace;
+  box-shadow:
+    inset 0 0 30px var(--lcd-glow),
+    0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 .light .terminal-window {
   background: var(--code-bg);
-  border: 2px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .terminal-header {
@@ -173,76 +189,129 @@ body {
   align-items: center;
   gap: 8px;
   border-bottom: 2px solid var(--border);
+  border-radius: 5px 5px 0 0;
 }
 
 .terminal-dot {
   width: 10px;
   height: 10px;
-  border-radius: 0;
-  border: 1px solid var(--border);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Retro box borders */
-.retro-border {
-  border: 2px solid var(--border);
-  border-radius: 0;
+/* Game Boy D-Pad style border */
+.gb-border {
+  border: 3px solid var(--border);
+  border-radius: 12px;
+  position: relative;
 }
 
-.retro-border-accent {
-  border: 2px solid var(--accent);
-  border-radius: 0;
-  box-shadow: 0 0 10px var(--glow), inset 0 0 10px var(--glow);
+.gb-border-accent {
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 0 15px var(--glow), inset 0 0 15px var(--lcd-glow);
 }
 
-.light .retro-border-accent {
+.light .gb-border-accent {
   box-shadow: none;
 }
 
-/* Retro button */
-.retro-btn {
+/* Game Boy button style */
+.gb-btn {
   border: 2px solid var(--accent);
-  border-radius: 0;
+  border-radius: 20px;
   padding: 10px 24px;
   font-family: var(--font-mono), "Courier New", monospace;
   font-weight: bold;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.1s;
-  box-shadow: 0 0 8px var(--glow);
+  letter-spacing: 0.08em;
+  transition: all 0.15s;
+  box-shadow: 0 3px 0 var(--border), 0 0 12px var(--glow);
 }
 
-.retro-btn:hover {
+.gb-btn:hover {
   background: var(--accent);
   color: var(--bg);
-  box-shadow: 0 0 20px var(--glow-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--border), 0 0 20px var(--glow-strong);
 }
 
-.light .retro-btn {
+.gb-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.light .gb-btn {
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.light .gb-btn:hover {
+  box-shadow: 0 3px 0 var(--border), 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Game Boy secondary button */
+.gb-btn-secondary {
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-family: var(--font-mono), "Courier New", monospace;
+  font-weight: bold;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.15s;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.gb-btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.gb-btn-secondary:active {
+  transform: translateY(1px);
   box-shadow: none;
 }
 
-.light .retro-btn:hover {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-}
-
-/* Retro badge */
-.retro-badge {
-  border: 1px solid var(--accent);
-  border-radius: 0;
-  padding: 4px 12px;
+/* Game Boy cartridge label style */
+.gb-label {
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 4px 14px;
   font-family: var(--font-mono), "Courier New", monospace;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: bold;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+  background: var(--surface);
 }
 
-/* Retro tag */
-.retro-tag {
+/* Game Boy screen border */
+.gb-screen {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 16px;
+  padding: 3px;
+  box-shadow:
+    inset 0 0 20px var(--lcd-glow),
+    0 6px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 6px var(--surface-high),
+    0 0 0 9px var(--border);
+}
+
+.light .gb-screen {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Game Boy tag */
+.gb-tag {
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 12px;
   padding: 4px 10px;
   font-family: var(--font-mono), "Courier New", monospace;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 
 /* Scrollbar */
@@ -256,7 +325,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 0;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -270,8 +339,4 @@ body {
 
 .light pre {
   background: var(--code-bg);
-}
-
-.light .terminal-dot {
-  border-color: var(--border);
 }

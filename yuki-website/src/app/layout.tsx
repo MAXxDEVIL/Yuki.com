@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import BackgroundGame from "@/components/BackgroundGame";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -48,8 +49,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-mono">
         <ThemeProvider>
+          <BackgroundGame />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="relative z-10 flex-1">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
