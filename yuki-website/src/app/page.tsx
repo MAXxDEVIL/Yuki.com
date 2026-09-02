@@ -2,50 +2,51 @@
 
 import Link from "next/link";
 import CopyButton from "@/components/CopyButton";
+import { Zap, Palette, Search, FolderTree, GitBranch, Image, Bot, Rocket, Puzzle } from "lucide-react";
 
 const features = [
   {
-    icon: "⚡",
+    icon: Zap,
     title: "ZERO DEPS",
     description: "Python stdlib only. No pip, no cargo, no npm.",
   },
   {
-    icon: "🎨",
+    icon: Palette,
     title: "15 THEMES",
     description: "Monokai, Dracula, Solarized, Nord, Tokyo Night, Catppuccin, Rose Pine.",
   },
   {
-    icon: "🔍",
+    icon: Search,
     title: "17 LANGS",
     description: "Python, JS, TS, HTML, CSS, C, C++, Java, Rust, Go, JSON, YAML, MD, Shell.",
   },
   {
-    icon: "📂",
+    icon: FolderTree,
     title: "FILE TREE",
     description: "Tree view with search, create, delete, rename. Keyboard-driven.",
   },
   {
-    icon: "🔀",
+    icon: GitBranch,
     title: "GIT BUILT-IN",
     description: "Stage, commit, push, pull, branch, stash — all from the editor.",
   },
   {
-    icon: "🖼️",
+    icon: Image,
     title: "IMG VIEWER",
     description: "PNG/BMP/PPM in-terminal. JPEG/GIF/WebP via Kitty/iTerm2.",
   },
   {
-    icon: "🤖",
+    icon: Bot,
     title: "AI SUGGEST",
     description: "Codeium ghost text + local keyword/identifier auto-suggest.",
   },
   {
-    icon: "🚀",
+    icon: Rocket,
     title: "QUICK OPEN",
     description: "Fuzzy file search on background threads. Never blocks typing.",
   },
   {
-    icon: "🧩",
+    icon: Puzzle,
     title: "EXTENSIONS",
     description: "Plugin system with setup/register lifecycle. Pure Python.",
   },
@@ -61,10 +62,7 @@ const INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/the-priyankaa/
 
 export default function Home() {
   return (
-    <div className="lcd-flicker">
-      {/* LCD scanline overlay */}
-      <div className="lcd-overlay" />
-
+    <div>
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20">
@@ -101,9 +99,11 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="p-4 font-mono text-xs sm:text-sm">
-                    <span className="text-yuki-accent">$</span>{" "}
-                    <span className="text-yuki-text">{INSTALL_CMD}</span>
-                    <span className="cursor-blink ml-0.5 inline-block h-4 w-2 bg-yuki-accent rounded-sm" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-yuki-accent select-none">$</span>
+                      <span className="text-yuki-text">{INSTALL_CMD}</span>
+                      <span className="cursor-blink inline-block h-4 w-2 bg-yuki-accent rounded-sm" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="border-t-2 border-yuki-border py-16">
+      <section className="py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
             <div className="font-mono text-xs text-yuki-border mb-2">◆ ◆ ◆ FEATURES ◆ ◆ ◆</div>
@@ -149,7 +149,7 @@ export default function Home() {
                 key={feature.title}
                 className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_20px_var(--glow)] bg-yuki-surface/30"
               >
-                <div className="text-2xl">{feature.icon}</div>
+                <feature.icon className="h-7 w-7 text-yuki-accent" aria-hidden="true" />
                 <h3 className="mt-2 text-sm font-bold font-mono text-yuki-accent lcd-glow tracking-wider">
                   {feature.title}
                 </h3>
@@ -163,7 +163,7 @@ export default function Home() {
       </section>
 
       {/* Themes Section */}
-      <section className="border-t-2 border-yuki-border bg-yuki-surface/20 py-16">
+      <section className="bg-yuki-surface/20 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
             <div className="font-mono text-xs text-yuki-border mb-2">◆ ◆ ◆ THEMES ◆ ◆ ◆</div>
@@ -189,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* Terminal Preview Section */}
-      <section className="border-t-2 border-yuki-border py-16">
+      <section className="py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
             <div className="font-mono text-xs text-yuki-border mb-2">◆ ◆ ◆ PREVIEW ◆ ◆ ◆</div>
@@ -204,7 +204,7 @@ export default function Home() {
           {/* Terminal mockup — Game Boy screen */}
           <div className="mx-auto mt-10 max-w-4xl">
             <div className="gb-screen">
-              <div className="terminal-window glow">
+              <div className="terminal-window">
                 <div className="terminal-header">
                   <div className="terminal-dot bg-yuki-pink" />
                   <div className="terminal-dot bg-yuki-orange" />
@@ -212,7 +212,7 @@ export default function Home() {
                   <span className="ml-2 text-[10px] font-mono text-yuki-muted tracking-widest">STDEDIT — MAIN.PY</span>
                   <div className="ml-auto text-[10px] font-mono text-yuki-muted">YUKI.IDE</div>
                 </div>
-                <div className="p-4 font-mono text-[11px] leading-5 sm:text-xs sm:leading-6">
+                <div className="p-4 font-mono text-[11px] leading-5 sm:text-xs sm:leading-6 terminal-crt">
                   <div className="flex">
                     {/* File tree sidebar */}
                     <div className="hidden w-44 shrink-0 border-r-2 border-yuki-border pr-4 sm:block">
@@ -293,7 +293,7 @@ export default function Home() {
                   </div>
 
                   {/* Status bar */}
-                  <div className="mt-2 flex items-center justify-between border-t-2 border-yuki-border pt-2 font-mono text-[10px]">
+                  <div className="mt-2 flex items-center justify-between pt-2 font-mono text-[10px]">
                     <div className="flex items-center gap-3">
                       <span className="text-yuki-accent lcd-glow">● main</span>
                       <span className="text-yuki-muted">+0 ~2 -0</span>
@@ -312,7 +312,7 @@ export default function Home() {
       </section>
 
       {/* Quick Install Section */}
-      <section className="border-t-2 border-yuki-border bg-yuki-surface/20 py-16">
+      <section className="bg-yuki-surface/20 py-16">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <div className="font-mono text-xs text-yuki-border mb-2">◆ ◆ ◆ INSTALL ◆ ◆ ◆</div>
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl font-mono text-yuki-accent lcd-glow">
@@ -324,7 +324,7 @@ export default function Home() {
 
           <div className="mx-auto mt-8 max-w-2xl">
             <div className="gb-screen">
-              <div className="terminal-window glow">
+              <div className="terminal-window">
                 <div className="terminal-header">
                   <div className="terminal-dot bg-yuki-pink" />
                   <div className="terminal-dot bg-yuki-orange" />
@@ -333,7 +333,7 @@ export default function Home() {
                     <CopyButton text={INSTALL_CMD} />
                   </div>
                 </div>
-                <div className="p-4 font-mono text-xs sm:text-sm text-left">
+                <div className="p-4 font-mono text-xs sm:text-sm text-left terminal-crt">
                   <div className="text-yuki-muted"># ── Install YUKI ──</div>
                   <div>
                     <span className="text-yuki-accent">$</span>{" "}

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-yuki-border bg-yuki-surface/30">
+    <footer className="relative z-10 bg-yuki-surface/30">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         {/* Decorative divider */}
         <div className="mb-8 text-center font-mono text-xs text-yuki-border select-none">
@@ -100,7 +100,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-yuki-border pt-4 text-center font-mono text-[10px] text-yuki-border">
+        <div className="mt-8 pt-4 text-center font-mono text-[10px] text-yuki-border">
           ★ Built with Python stdlib. Zero dependencies. All the way down. ★
         </div>
       </div>

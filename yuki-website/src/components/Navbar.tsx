@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const navLinks = [
@@ -56,10 +57,18 @@ export default function Navbar() {
           {/* Theme toggle */}
           <button
             onClick={toggle}
-            className="gb-btn !py-1.5 !px-3 !text-[10px]"
+            className="gb-btn !py-1.5 !px-3 !text-[10px] flex items-center gap-1.5"
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            {theme === "dark" ? "☀ LIGHT" : "★ DARK"}
+            {theme === "dark" ? (
+              <>
+                <Sun className="h-3.5 w-3.5" aria-hidden="true" /> LIGHT
+              </>
+            ) : (
+              <>
+                <Moon className="h-3.5 w-3.5" aria-hidden="true" /> DARK
+              </>
+            )}
           </button>
 
           <a
@@ -76,10 +85,14 @@ export default function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <button
             onClick={toggle}
-            className="gb-btn !py-1 !px-2.5 !text-[10px]"
+            className="gb-btn !py-1 !px-2.5 !text-[10px] flex items-center justify-center"
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            {theme === "dark" ? "☀" : "★"}
+            {theme === "dark" ? (
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
           </button>
 
           <button
@@ -94,7 +107,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t-2 border-yuki-border bg-yuki-bg px-4 pb-3 pt-2 md:hidden">
+        <div className="bg-yuki-bg px-4 pb-3 pt-2 md:hidden">
           <div className="mb-2 text-center font-mono text-[10px] text-yuki-muted">
             · · · MENU · · ·
           </div>
@@ -115,7 +128,7 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <div className="mt-2 border-t border-yuki-border pt-2">
+          <div className="mt-2 pt-2">
             <a
               href="https://github.com/the-priyankaa/YUKI-ide"
               target="_blank"

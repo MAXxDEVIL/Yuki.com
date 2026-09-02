@@ -18,52 +18,64 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* ===== DARK THEME — Game Boy Purple ===== */
+/* ===== DARK THEME — Minecraft (Cave / Stone) ===== */
 :root {
-  --bg: #1a1025;
-  --surface: #231533;
-  --surface-high: #2d1e40;
-  --border: #4a3566;
-  --fg: #e0d4f5;
-  --muted: #8b73a8;
-  --accent: #00d4aa;
-  --accent-hover: #00f5c4;
-  --green: #00d4aa;
-  --purple: #c77dff;
-  --pink: #ff6bcb;
-  --orange: #ffb347;
-  --glow: rgba(0, 212, 170, 0.2);
-  --glow-strong: rgba(0, 212, 170, 0.4);
-  --lcd-glow: rgba(0, 212, 170, 0.05);
-  --scanline: rgba(0, 0, 0, 0.12);
-  --code-bg: #1e1230;
-  --scrollbar-track: #1a1025;
-  --scrollbar-thumb: #4a3566;
-  --scrollbar-hover: #5e4580;
+  --bg: #14181c;
+  --surface: #252b30;
+  --surface-high: #394049;
+  --border: #4a3a28;
+  --fg: #e8f0e8;
+  --muted: #8a9a8a;
+  --accent: #55aa3a;
+  --accent-hover: #6ec94e;
+  --green: #55aa3a;
+  --purple: #9c6ad8;
+  --pink: #d85a6a;
+  --orange: #d87f2a;
+  --glow: rgba(85, 170, 58, 0.12);
+  --glow-strong: rgba(85, 170, 58, 0.22);
+  --lcd-glow: transparent;
+  --scanline: rgba(0, 0, 0, 0.25);
+  --code-bg: #1b2025;
+  --scrollbar-track: #14181c;
+  --scrollbar-thumb: #4a3a28;
+  --scrollbar-hover: #6b573a;
+  --bg-a: #55aa3a;
+  --bg-b: #3a76d8;
+  --bg-c: #9c6ad8;
+  --grid-color: rgba(232, 240, 232, 0.05);
+  --scanline-band: rgba(255, 255, 255, 0.04);
+  --bg-layer-opacity: 0.22;
 }
 
-/* ===== LIGHT THEME — Game Boy Pocket Silver ===== */
+/* ===== LIGHT THEME — Minecraft (Overworld / Daylight) ===== */
 .light {
-  --bg: #e8e4ec;
-  --surface: #d8d2de;
-  --surface-high: #cdc6d6;
-  --border: #a89bb8;
-  --fg: #2d1e40;
-  --muted: #6b5a80;
-  --accent: #007755;
-  --accent-hover: #009970;
-  --green: #007755;
-  --purple: #7b2d9e;
-  --pink: #cc3388;
-  --orange: #cc8800;
-  --glow: rgba(0, 119, 85, 0.1);
-  --glow-strong: rgba(0, 119, 85, 0.2);
+  --bg: #eef4e8;
+  --surface: #dfe8d6;
+  --surface-high: #cfdbca;
+  --border: #8a7a5a;
+  --fg: #33302a;
+  --muted: #6b7a5a;
+  --accent: #2e8b2e;
+  --accent-hover: #3aa53a;
+  --green: #2e8b2e;
+  --purple: #7b3fa0;
+  --pink: #c2325a;
+  --orange: #c0701f;
+  --glow: rgba(46, 139, 46, 0.08);
+  --glow-strong: rgba(46, 139, 46, 0.16);
   --lcd-glow: transparent;
   --scanline: transparent;
-  --code-bg: #ddd8e6;
-  --scrollbar-track: #e8e4ec;
-  --scrollbar-thumb: #a89bb8;
-  --scrollbar-hover: #8a7da0;
+  --code-bg: #dfe8d6;
+  --scrollbar-track: #eef4e8;
+  --scrollbar-thumb: #8a7a5a;
+  --scrollbar-hover: #6b573a;
+  --bg-a: #2e8b2e;
+  --bg-b: #2e6bb8;
+  --bg-c: #7b3fa0;
+  --grid-color: rgba(51, 48, 42, 0.05);
+  --scanline-band: rgba(51, 48, 42, 0.03);
+  --bg-layer-opacity: 0.16;
 }
 
 html {
@@ -76,38 +88,160 @@ body {
   font-family: var(--font-sans), "Courier New", monospace;
 }
 
-/* ===== GAME BOY / LCD EFFECTS ===== */
-
-/* LCD scanline overlay */
-.lcd-overlay {
-  pointer-events: none;
+/* ===== ANIMATED BACKGROUND LAYERS ===== */
+.bg-layers {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 1. Slow animated Minecraft gradient */
+.bg-gradient {
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    120deg,
+    var(--bg) 0%,
+    var(--bg-a) 25%,
+    var(--bg-b) 50%,
+    var(--bg-c) 75%,
+    var(--bg) 100%
+  );
+  background-size: 200% 200%;
+  opacity: var(--bg-layer-opacity);
+  filter: blur(60px);
+  animation: bg-gradient 28s ease-in-out infinite;
+}
+
+/* 2. Drifting pixel grid / fog */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-color) 1.5px, transparent 1.5px);
+  background-size: 44px 44px;
+  animation: grid-drift 60s linear infinite;
+}
+
+/* 3. Floating Minecraft block pixels */
+.bg-blocks::before,
+.bg-blocks::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 0;
+  animation: float-up 20s linear infinite;
+}
+
+.bg-blocks::before {
+  background: var(--accent);
+  opacity: 0.35;
+  box-shadow:
+    14vw 18vh 10px 3px var(--bg-a),
+    78vw 16vh 10px 3px var(--bg-b),
+    64vw 55vh 10px 3px var(--bg-c),
+    32vw 80vh 10px 3px var(--orange),
+    88vw 64vh 10px 3px var(--purple),
+    20vw 40vh 10px 3px var(--pink),
+    49vw 90vh 10px 3px var(--bg-b),
+    6vw 30vh 10px 3px var(--bg-a),
+    55vw 8vh 10px 3px var(--bg-c),
+    42vw 62vh 10px 3px var(--orange);
+}
+
+.bg-blocks::after {
+  background: var(--bg-b);
+  opacity: 0.22;
+  transform: scale(0.6);
+  animation-duration: 30s;
+  animation-delay: -15s;
+  box-shadow:
+    8vw 60vh 10px 3px var(--purple),
+    60vw 30vh 10px 3px var(--accent),
+    90vw 88vh 10px 3px var(--pink),
+    25vw 15vh 10px 3px var(--bg-c),
+    70vw 70vh 10px 3px var(--orange);
+}
+
+/* 4. Scanline / CRT sweep */
+.bg-scanline {
+  position: absolute;
+  inset: 0;
   background: repeating-linear-gradient(
-    0deg,
-    var(--scanline) 0px,
-    var(--scanline) 1px,
+    to bottom,
+    var(--scanline-band) 0px,
+    var(--scanline-band) 1px,
     transparent 1px,
     transparent 4px
   );
+  opacity: 0.5;
 }
 
-/* LCD pixel grid effect */
-.lcd-grid {
-  background-image:
-    linear-gradient(var(--scanline) 1px, transparent 1px),
-    linear-gradient(90deg, var(--scanline) 1px, transparent 1px);
-  background-size: 4px 4px;
+.bg-scanline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--scanline-band) 40%,
+    transparent
+  );
+  animation: scanline-sweep 8s ease-in-out infinite;
 }
 
-/* Phosphor / LCD text glow */
+@keyframes bg-gradient {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 44px; }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(110vh); }
+  100% { transform: translateY(-110vh); }
+}
+
+@keyframes scanline-sweep {
+  0% { transform: translateY(-30%); opacity: 0; }
+  15% { opacity: 0.6; }
+  85% { opacity: 0.6; }
+  100% { transform: translateY(620%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-gradient,
+  .bg-grid,
+  .bg-scanline,
+  .bg-scanline::after {
+    animation: none;
+  }
+  .bg-blocks::before,
+  .bg-blocks::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ===== GAME BOY / LCD EFFECTS ===== */
+
+/* Phosphor / LCD text glow (Minecraft: crisp pixel, minimal glow) */
 .lcd-glow {
-  text-shadow: 0 0 8px var(--glow), 0 0 16px var(--lcd-glow);
+  text-shadow: 0 0 6px var(--glow);
 }
 
 .lcd-glow-strong {
-  text-shadow: 0 0 10px var(--glow-strong), 0 0 20px var(--glow), 0 0 30px var(--lcd-glow);
+  text-shadow: 0 0 8px var(--glow-strong);
 }
 
 /* Cursor blink */
@@ -120,46 +254,31 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-/* Subtle LCD flicker */
-@keyframes lcd-flicker {
-  0% { opacity: 0.98; }
-  10% { opacity: 0.96; }
-  20% { opacity: 0.99; }
-  30% { opacity: 0.97; }
-  50% { opacity: 0.98; }
-  70% { opacity: 0.96; }
-  100% { opacity: 0.98; }
-}
-
-.lcd-flicker {
-  animation: lcd-flicker 6s infinite;
-}
-
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #00d4aa, #c77dff, #ff6bcb);
+  background: linear-gradient(135deg, #55aa3a, #3a76d8, #9c6ad8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 10px var(--glow));
+  filter: drop-shadow(0 0 6px var(--glow));
 }
 
 .light .gradient-text {
-  background: linear-gradient(135deg, #007755, #7b2d9e, #cc3388);
+  background: linear-gradient(135deg, #2e8b2e, #2e6bb8, #7b3fa0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   filter: none;
 }
 
-/* Glow effect */
+/* Glow effect (blocky, minimal) */
 .glow {
-  box-shadow: 0 0 20px var(--glow), inset 0 0 20px var(--lcd-glow);
+  box-shadow: 0 0 12px var(--glow);
   border: 2px solid var(--border);
 }
 
 .light .glow {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   border: 2px solid var(--border);
 }
 
@@ -167,19 +286,25 @@ body {
 
 /* Terminal / Screen window */
 .terminal-window {
-  background: var(--surface);
+  background:
+    linear-gradient(180deg, var(--surface-high) 0%, var(--surface) 100%);
   border: 3px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
   font-family: var(--font-mono), "Courier New", monospace;
   box-shadow:
-    inset 0 0 30px var(--lcd-glow),
-    0 4px 20px rgba(0, 0, 0, 0.3);
+    inset 0 0 24px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 .light .terminal-window {
-  background: var(--code-bg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background:
+    linear-gradient(180deg, var(--code-bg) 0%, var(--surface) 100%);
+  box-shadow:
+    inset 0 0 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
 .terminal-header {
@@ -189,37 +314,88 @@ body {
   align-items: center;
   gap: 8px;
   border-bottom: 2px solid var(--border);
-  border-radius: 5px 5px 0 0;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.light .terminal-header {
+  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .terminal-dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow:
+    inset 0 0 4px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.35);
 }
 
-/* Game Boy D-Pad style border */
+.light .terminal-dot {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow:
+    inset 0 0 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Unified terminal body — padding, type, subtle CRT scanline texture */
+.terminal-body {
+  padding: 16px;
+  font-family: var(--font-mono), "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--fg);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--scanline-band) 0px,
+      var(--scanline-band) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 40%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-body {
+    background: none;
+  }
+}
+
+/* Standalone CRT scanline texture (for custom terminal bodies) */
+.terminal-crt {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--scanline-band) 0px,
+      var(--scanline-band) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Minecraft block border */
 .gb-border {
   border: 3px solid var(--border);
-  border-radius: 12px;
+  border-radius: 0;
   position: relative;
 }
 
 .gb-border-accent {
   border: 3px solid var(--accent);
-  border-radius: 12px;
-  box-shadow: 0 0 15px var(--glow), inset 0 0 15px var(--lcd-glow);
+  border-radius: 0;
+  box-shadow: 0 0 12px var(--glow);
 }
 
 .light .gb-border-accent {
   box-shadow: none;
 }
 
-/* Game Boy button style */
+/* Minecraft block button style */
 .gb-btn {
   border: 2px solid var(--accent);
-  border-radius: 20px;
+  border-radius: 0;
   padding: 10px 24px;
   font-family: var(--font-mono), "Courier New", monospace;
   font-weight: bold;
@@ -227,14 +403,14 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   transition: all 0.15s;
-  box-shadow: 0 3px 0 var(--border), 0 0 12px var(--glow);
+  box-shadow: 0 3px 0 var(--border), 0 0 10px var(--glow);
 }
 
 .gb-btn:hover {
   background: var(--accent);
   color: var(--bg);
   transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--border), 0 0 20px var(--glow-strong);
+  box-shadow: 0 4px 0 var(--border), 0 0 14px var(--glow-strong);
 }
 
 .gb-btn:active {
@@ -250,10 +426,10 @@ body {
   box-shadow: 0 3px 0 var(--border), 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Game Boy secondary button */
+/* Minecraft block secondary button */
 .gb-btn-secondary {
   border: 2px solid var(--border);
-  border-radius: 20px;
+  border-radius: 0;
   padding: 10px 24px;
   font-family: var(--font-mono), "Courier New", monospace;
   font-weight: bold;
@@ -275,10 +451,10 @@ body {
   box-shadow: none;
 }
 
-/* Game Boy cartridge label style */
+/* Minecraft block label style */
 .gb-label {
   border: 2px solid var(--accent);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 4px 14px;
   font-family: var(--font-mono), "Courier New", monospace;
   font-size: 0.7rem;
@@ -288,14 +464,14 @@ body {
   background: var(--surface);
 }
 
-/* Game Boy screen border */
+/* Minecraft block screen border */
 .gb-screen {
   background: var(--surface);
   border: 3px solid var(--border);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 3px;
   box-shadow:
-    inset 0 0 20px var(--lcd-glow),
+    inset 0 0 14px rgba(0, 0, 0, 0.15),
     0 6px 24px rgba(0, 0, 0, 0.4),
     0 0 0 6px var(--surface-high),
     0 0 0 9px var(--border);
@@ -305,10 +481,10 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Game Boy tag */
+/* Minecraft block tag */
 .gb-tag {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 4px 10px;
   font-family: var(--font-mono), "Courier New", monospace;
   font-size: 0.7rem;
@@ -325,7 +501,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {

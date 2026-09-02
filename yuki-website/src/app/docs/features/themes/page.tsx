@@ -1,3 +1,5 @@
+import { Moon, Sun } from "lucide-react";
+
 export default function ThemesPage() {
   const themes = [
     { name: "Default", dark: true },
@@ -36,8 +38,16 @@ export default function ThemesPage() {
             <span className={`text-sm font-medium ${theme.dark ? "text-yuki-text" : "text-gray-900"}`}>
               {theme.name}
             </span>
-            <span className={`text-xs ${theme.dark ? "text-yuki-muted" : "text-gray-500"}`}>
-              {theme.dark ? "🌙 Dark" : "☀️ Light"}
+            <span className={`flex items-center gap-1 text-xs ${theme.dark ? "text-yuki-muted" : "text-gray-500"}`}>
+              {theme.dark ? (
+                <>
+                  <Moon className="h-3.5 w-3.5" aria-hidden="true" /> Dark
+                </>
+              ) : (
+                <>
+                  <Sun className="h-3.5 w-3.5" aria-hidden="true" /> Light
+                </>
+              )}
             </span>
           </div>
         ))}
