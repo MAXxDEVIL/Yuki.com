@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 
 const docSections = [
   {
-    title: "Introduction",
+    title: "INTRO",
     items: [
       { href: "/docs", label: "Overview" },
       { href: "/docs/getting-started", label: "Getting Started" },
     ],
   },
   {
-    title: "Features",
+    title: "FEATURES",
     items: [
       { href: "/docs/features", label: "All Features" },
       { href: "/docs/features/syntax-highlighting", label: "Syntax Highlighting" },
@@ -25,7 +25,7 @@ const docSections = [
     ],
   },
   {
-    title: "Reference",
+    title: "REFERENCE",
     items: [
       { href: "/docs/keybindings", label: "Keybindings" },
       { href: "/docs/configuration", label: "Configuration" },
@@ -39,29 +39,31 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
 
   return (
-    <div className="mx-auto flex max-w-6xl gap-8 px-4 py-8 sm:px-6">
+    <div className="mx-auto flex max-w-6xl gap-0 px-4 py-6 sm:px-6">
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 lg:block">
-        <nav className="sticky top-24 space-y-6">
+      <aside className="hidden w-60 shrink-0 border-r-2 border-yuki-border pr-6 lg:block">
+        <nav className="sticky top-20 space-y-6">
           {docSections.map((section) => (
             <div key={section.title}>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-yuki-muted">
-                {section.title}
+              <h4 className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-yuki-green">
+                ┌─ {section.title}
               </h4>
-              <ul className="space-y-1">
-                {section.items.map((item) => {
+              <ul className="space-y-0.5">
+                {section.items.map((item, i) => {
                   const active = pathname === item.href;
+                  const isLast = i === section.items.length - 1;
+                  const prefix = isLast ? "└" : "├";
                   return (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className={`block rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                        className={`block px-2 py-1 font-mono text-xs transition-colors ${
                           active
-                            ? "bg-yuki-surface text-yuki-accent font-medium"
-                            : "text-yuki-muted hover:bg-yuki-surface/50 hover:text-yuki-text"
+                            ? "text-yuki-green phosphor bg-yuki-surface"
+                            : "text-yuki-muted hover:text-yuki-green"
                         }`}
                       >
-                        {item.label}
+                        {active ? `▶ ${item.label}` : `${prefix}─ ${item.label}`}
                       </Link>
                     </li>
                   );
@@ -73,7 +75,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       </aside>
 
       {/* Content */}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 pl-0 lg:pl-8">
         <article className="max-w-none">
           {children}
         </article>

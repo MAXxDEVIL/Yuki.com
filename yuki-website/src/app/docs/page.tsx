@@ -3,80 +3,83 @@ import Link from "next/link";
 export default function DocsPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold tracking-tight">YUKI.ide Documentation</h1>
-      <p className="mt-3 text-lg text-yuki-muted">
-        A zero-dependency terminal text editor built with Python&apos;s standard library.
+      <div className="mb-2 font-mono text-[10px] text-yuki-border">═══ DOCS ═══</div>
+      <h1 className="text-2xl font-bold font-mono text-yuki-green phosphor">
+        {'>'} YUKI.IDE DOCUMENTATION
+      </h1>
+      <p className="mt-2 font-mono text-sm text-yuki-muted">
+        # A zero-dependency terminal text editor. Python stdlib only.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <Link
           href="/docs/getting-started"
-          className="group rounded-xl border border-yuki-border bg-yuki-surface/30 p-6 transition-all hover:border-yuki-accent/30 hover:bg-yuki-surface/60"
+          className="retro-border p-5 transition-all hover:border-yuki-green hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20 group"
         >
-          <h3 className="text-lg font-semibold text-yuki-text group-hover:text-yuki-accent">
-            🚀 Getting Started
+          <h3 className="font-mono text-sm font-bold text-yuki-green phosphor tracking-wider">
+            ▶ GETTING STARTED
           </h3>
-          <p className="mt-2 text-sm text-yuki-muted">
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
             Install YUKI in one command and start editing.
           </p>
         </Link>
 
         <Link
           href="/docs/features"
-          className="group rounded-xl border border-yuki-border bg-yuki-surface/30 p-6 transition-all hover:border-yuki-accent/30 hover:bg-yuki-surface/60"
+          className="retro-border p-5 transition-all hover:border-yuki-green hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20 group"
         >
-          <h3 className="text-lg font-semibold text-yuki-text group-hover:text-yuki-accent">
-            ⚡ Features
+          <h3 className="font-mono text-sm font-bold text-yuki-green phosphor tracking-wider">
+            ▶ FEATURES
           </h3>
-          <p className="mt-2 text-sm text-yuki-muted">
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
             Syntax highlighting, themes, git, AI completions, and more.
           </p>
         </Link>
 
         <Link
           href="/docs/keybindings"
-          className="group rounded-xl border border-yuki-border bg-yuki-surface/30 p-6 transition-all hover:border-yuki-accent/30 hover:bg-yuki-surface/60"
+          className="retro-border p-5 transition-all hover:border-yuki-green hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20 group"
         >
-          <h3 className="text-lg font-semibold text-yuki-text group-hover:text-yuki-accent">
-            ⌨️ Keybindings
+          <h3 className="font-mono text-sm font-bold text-yuki-green phosphor tracking-wider">
+            ▶ KEYBINDINGS
           </h3>
-          <p className="mt-2 text-sm text-yuki-muted">
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
             Complete keyboard shortcut reference.
           </p>
         </Link>
 
         <Link
           href="/docs/configuration"
-          className="group rounded-xl border border-yuki-border bg-yuki-surface/30 p-6 transition-all hover:border-yuki-accent/30 hover:bg-yuki-surface/60"
+          className="retro-border p-5 transition-all hover:border-yuki-green hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20 group"
         >
-          <h3 className="text-lg font-semibold text-yuki-text group-hover:text-yuki-accent">
-            ⚙️ Configuration
+          <h3 className="font-mono text-sm font-bold text-yuki-green phosphor tracking-wider">
+            ▶ CONFIGURATION
           </h3>
-          <p className="mt-2 text-sm text-yuki-muted">
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
             Settings, themes, auto-save, and more.
           </p>
         </Link>
 
         <Link
           href="/docs/extensions"
-          className="group rounded-xl border border-yuki-border bg-yuki-surface/30 p-6 transition-all hover:border-yuki-accent/30 hover:bg-yuki-surface/60"
+          className="retro-border p-5 transition-all hover:border-yuki-green hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20 group"
         >
-          <h3 className="text-lg font-semibold text-yuki-text group-hover:text-yuki-accent">
-            🧩 Extensions
+          <h3 className="font-mono text-sm font-bold text-yuki-green phosphor tracking-wider">
+            ▶ EXTENSIONS
           </h3>
-          <p className="mt-2 text-sm text-yuki-muted">
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
             Write plugins for YUKI in plain Python.
           </p>
         </Link>
 
         <Link
           href="/docs/cli"
-          className="group rounded-xl border border-yuki-border bg-yuki-surface/30 p-6 transition-all hover:border-yuki-accent/30 hover:bg-yuki-surface/60"
+          className="retro-border p-5 transition-all hover:border-yuki-green hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20 group"
         >
-          <h3 className="text-lg font-semibold text-yuki-text group-hover:text-yuki-accent">
-            💻 CLI Reference
+          <h3 className="font-mono text-sm font-bold text-yuki-green phosphor tracking-wider">
+            ▶ CLI REFERENCE
           </h3>
-          <p className="mt-2 text-sm text-yuki-muted">
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
             Command-line options and usage.
           </p>
         </Link>
