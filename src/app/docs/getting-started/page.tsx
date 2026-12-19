@@ -25,11 +25,11 @@ export default function GettingStartedPage() {
         &gt; Install with a single curl command:
       </p>
 
-      <div className="relative mt-3 ml-4 overflow-x-auto gb-border bg-yuki-surface p-4">
-        <div className="absolute right-3 top-3">
+      <div className="mt-3 ml-4 gb-border bg-yuki-surface p-4">
+        <div className="flex justify-end">
           <CopyButton text={INSTALL_CMD} />
         </div>
-        <pre className="font-mono text-xs">
+        <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-xs">
           <code>
             <span className="text-yuki-accent">$</span>{" "}
             <span className="text-yuki-text">{INSTALL_CMD}</span>

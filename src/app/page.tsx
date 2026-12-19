@@ -1,6 +1,6 @@
 import Link from "next/link";
 import CopyButton from "@/components/CopyButton";
-import { ArrowDown, ArrowUpRight, GitBranch, Terminal, Zap, Palette, Search, FolderTree, Image, Bot, Rocket, Puzzle } from "lucide-react";
+import { ArrowUpRight, GitBranch, Terminal, Zap, Palette, Search, FolderTree, Image, Bot, Rocket, Puzzle } from "lucide-react";
 
 const features = [
   { icon: Zap, title: "Zero dependencies", description: "Built with Python’s standard library. No extra packages to manage.", href: "/docs/getting-started", command: "python · stdlib" },
@@ -42,8 +42,8 @@ export default function Home() {
                 Edit code, work with Git, and get AI completions without leaving your shell.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="#install" className="gb-btn">
-                  Install Yuki <ArrowDown size={16} aria-hidden="true" />
+                <Link href="/docs/getting-started" className="gb-btn">
+                  Install Yuki <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
                 <Link href="/docs" className="gb-btn-secondary">
                   Read the docs <ArrowUpRight size={16} aria-hidden="true" />
