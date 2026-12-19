@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTheme } from "./ThemeProvider";
 
 const alien = [
@@ -35,16 +34,36 @@ const dino = [
   "000111100000",
   "000110110000",
 ];
-const cactus = [
-  "00011000",
-  "00011000",
-  "11011000",
-  "11011011",
-  "11011011",
-  "01111110",
-  "00011000",
-  "00011000",
-  "00011000",
+const cacti = [
+  [
+    "00100",
+    "00101",
+    "10101",
+    "10101",
+    "11111",
+    "00100",
+    "00100",
+  ],
+  [
+    "00011000",
+    "00011000",
+    "11011000",
+    "11011011",
+    "11011011",
+    "01111110",
+    "00011000",
+    "00011000",
+    "00011000",
+  ],
+  [
+    "00100100",
+    "00100101",
+    "10100101",
+    "10110101",
+    "11111111",
+    "00100100",
+    "00100100",
+  ],
 ];
 
 function sprite(context: CanvasRenderingContext2D, pixels: string[], x: number, y: number, scale: number) {
@@ -108,18 +127,20 @@ function drawDino(context: CanvasRenderingContext2D, width: number, height: numb
   const scale = width < 640 ? 3 : 4;
   const ground = height - 100;
   const runnerX = Math.max(40, width * 0.18);
-  const speed = 150;
-  const obstacleX = width + 60 - (time * speed) % (width + 120);
-  // Jump early enough for both the dinosaur's body and the cactus to clear.
-  const distance = obstacleX - runnerX;
-  const jumpProgress = Math.min(1, Math.max(0, (125 - distance) / 200));
-  const jump = Math.sin(jumpProgress * Math.PI) * 105;
+  const speed = 180;
+  const gap = Math.max(320, width * 0.42);
+  const obstacles = cacti.map((pixels, index) => ({ pixels, x: width + 80 - (time * speed - index * gap) % (gap * cacti.length) }));
+  const near = obstacles.reduce((best, item) => (Math.abs(item.x - runnerX) < Math.abs(best.x - runnerX) ? item : best), obstacles[0]);
+  // Jump based on the nearest cactus so every obstacle is cleared.
+  const distance = near.x - runnerX;
+  const jumpProgress = Math.min(1, Math.max(0, (135 - distance) / 210));
+  const jump = Math.sin(jumpProgress * Math.PI) * 112;
   context.fillRect(0, ground, width, 1);
   for (let i = 0; i < Math.ceil(width / 65) + 1; i++) {
     const x = (i * 65 - time * speed / 2) % (width + 65);
     context.fillRect(x < 0 ? x + width + 65 : x, ground + 9 + (i % 3) * 4, 9, 2);
   }
-  sprite(context, cactus, obstacleX, ground - 9 * scale, scale);
+  obstacles.forEach(({ pixels, x }) => sprite(context, pixels, x, ground - pixels.length * scale, scale));
   sprite(context, dino, runnerX, ground - 13 * scale - jump, scale);
   const stride = jump > 1 ? 0 : Math.floor(time * 10) % 2;
   context.fillRect(runnerX + 3 * scale, ground - 2 * scale - jump, scale, stride ? scale : 2 * scale);
@@ -137,7 +158,6 @@ function drawDino(context: CanvasRenderingContext2D, width: number, height: numb
 
 export default function BackgroundGames() {
   const { theme } = useTheme();
-  const [paused, setPaused] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const elapsedRef = useRef(0);
 
@@ -174,7 +194,7 @@ export default function BackgroundGames() {
       cancelAnimationFrame(frame);
       previous = 0;
       draw();
-      if (!paused && !reducedMotion.matches && !document.hidden) {
+      if (!reducedMotion.matches && !document.hidden) {
         frame = requestAnimationFrame(tick);
       }
     }
@@ -199,21 +219,7 @@ export default function BackgroundGames() {
       document.removeEventListener("visibilitychange", sync);
       reducedMotion.removeEventListener("change", sync);
     };
-  }, [theme, paused]);
+  }, [theme]);
 
-  return (
-    <>
-      <canvas ref={canvasRef} className="background-game" data-game={theme === "dark" ? "space-invaders" : "dino-run"} aria-hidden="true" />
-      <button
-        type="button"
-        className="background-game-control"
-        onClick={() => setPaused((value) => !value)}
-        aria-pressed={paused}
-        aria-label={paused ? "Resume background game" : "Pause background game"}
-      >
-        {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-        <span>{theme === "dark" ? "Space Invaders" : "Dino Run"}</span>
-      </button>
-    </>
-  );
+  return <canvas ref={canvasRef} className="background-game" data-game={theme === "dark" ? "space-invaders" : "dino-run"} aria-hidden="true" />;
 }

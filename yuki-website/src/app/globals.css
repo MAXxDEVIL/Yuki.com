@@ -349,36 +349,6 @@ button {
 }
 
 
-.background-game-control {
-  position: fixed;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  right: max(16px, env(safe-area-inset-right));
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-.background-game-control:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.site-footer {
-  padding-bottom: 64px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .background-game-control { display: none; }
-}
-
 @keyframes enter {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
