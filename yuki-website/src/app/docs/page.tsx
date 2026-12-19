@@ -3,12 +3,12 @@ import Link from "next/link";
 export default function DocsPage() {
   return (
     <div>
-      <div className="mb-2 font-mono text-xs text-yuki-border">◆ ◆ ◆ DOCS ◆ ◆ ◆</div>
+      <div className="section-label">~/ docs / overview</div>
       <h1 className="text-2xl font-bold font-mono text-yuki-accent lcd-glow">
-        ▸ YUKI.IDE DOCUMENTATION
+        Yuki documentation
       </h1>
       <p className="mt-2 font-mono text-sm text-yuki-muted">
-        # A zero-dependency terminal text editor. Python stdlib only.
+        A zero-dependency terminal text editor. Python stdlib only.
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -17,7 +17,7 @@ export default function DocsPage() {
           className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
         >
           <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
-            ▶ GETTING STARTED
+                  Getting started
           </h3>
           <p className="mt-1 font-mono text-xs text-yuki-muted">
             Install YUKI in one command and start editing.
@@ -29,7 +29,7 @@ export default function DocsPage() {
           className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
         >
           <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
-            ▶ FEATURES
+                  Features
           </h3>
           <p className="mt-1 font-mono text-xs text-yuki-muted">
             Syntax highlighting, themes, git, AI completions, and more.
@@ -41,7 +41,7 @@ export default function DocsPage() {
           className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
         >
           <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
-            ▶ KEYBINDINGS
+                  Keybindings
           </h3>
           <p className="mt-1 font-mono text-xs text-yuki-muted">
             Complete keyboard shortcut reference.
@@ -53,7 +53,7 @@ export default function DocsPage() {
           className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
         >
           <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
-            ▶ CONFIGURATION
+                  Configuration
           </h3>
           <p className="mt-1 font-mono text-xs text-yuki-muted">
             Settings, themes, auto-save, and more.
@@ -65,7 +65,7 @@ export default function DocsPage() {
           className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
         >
           <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
-            ▶ EXTENSIONS
+                  Extensions
           </h3>
           <p className="mt-1 font-mono text-xs text-yuki-muted">
             Write plugins for YUKI in plain Python.
@@ -77,7 +77,7 @@ export default function DocsPage() {
           className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
         >
           <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
-            ▶ CLI REFERENCE
+                  CLI reference
           </h3>
           <p className="mt-1 font-mono text-xs text-yuki-muted">
             Command-line options and usage.

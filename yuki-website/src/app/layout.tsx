@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BackgroundGames from "@/components/BackgroundGames";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -25,10 +26,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-type="software"
       className={`${geistMono.variable} h-full antialiased dark`}
       suppressHydrationWarning
     >
       <head>
+        <meta name="page-type" content="software" />
+        <meta name="site-kind" content="software" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -47,15 +51,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-mono">
-        <div aria-hidden="true" className="bg-layers">
-          <div className="bg-gradient" />
-          <div className="bg-grid" />
-          <div className="bg-blocks" />
-          <div className="bg-scanline" />
-        </div>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <ThemeProvider>
+          <BackgroundGames />
           <Navbar />
-          <main className="relative z-10 flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

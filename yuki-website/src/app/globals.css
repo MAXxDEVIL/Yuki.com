@@ -18,501 +18,391 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* ===== DARK THEME — Minecraft (Cave / Stone) ===== */
 :root {
-  --bg: #14181c;
-  --surface: #252b30;
-  --surface-high: #394049;
-  --border: #4a3a28;
-  --fg: #e8f0e8;
-  --muted: #8a9a8a;
-  --accent: #55aa3a;
-  --accent-hover: #6ec94e;
-  --green: #55aa3a;
-  --purple: #9c6ad8;
-  --pink: #d85a6a;
-  --orange: #d87f2a;
-  --glow: rgba(85, 170, 58, 0.12);
-  --glow-strong: rgba(85, 170, 58, 0.22);
-  --lcd-glow: transparent;
-  --scanline: rgba(0, 0, 0, 0.25);
-  --code-bg: #1b2025;
-  --scrollbar-track: #14181c;
-  --scrollbar-thumb: #4a3a28;
-  --scrollbar-hover: #6b573a;
-  --bg-a: #55aa3a;
-  --bg-b: #3a76d8;
-  --bg-c: #9c6ad8;
-  --grid-color: rgba(232, 240, 232, 0.05);
-  --scanline-band: rgba(255, 255, 255, 0.04);
-  --bg-layer-opacity: 0.22;
+  color-scheme: dark;
+  --bg: #0b0e11;
+  --surface: #12171c;
+  --surface-high: #1b232a;
+  --border: #2b363f;
+  --fg: #e7edf1;
+  --muted: #a0adb8;
+  --accent: #82edc0;
+  --accent-hover: #b1f8d9;
+  --green: #82edc0;
+  --purple: #8bbcf5;
+  --pink: #f59eae;
+  --orange: #eac08a;
+  --glow: rgb(130 237 192 / 6%);
+  --glow-strong: rgb(130 237 192 / 12%);
+  --code-bg: #0e1317;
 }
 
-/* ===== LIGHT THEME — Minecraft (Overworld / Daylight) ===== */
 .light {
-  --bg: #eef4e8;
-  --surface: #dfe8d6;
-  --surface-high: #cfdbca;
-  --border: #8a7a5a;
-  --fg: #33302a;
-  --muted: #6b7a5a;
-  --accent: #2e8b2e;
-  --accent-hover: #3aa53a;
-  --green: #2e8b2e;
-  --purple: #7b3fa0;
-  --pink: #c2325a;
-  --orange: #c0701f;
-  --glow: rgba(46, 139, 46, 0.08);
-  --glow-strong: rgba(46, 139, 46, 0.16);
-  --lcd-glow: transparent;
-  --scanline: transparent;
-  --code-bg: #dfe8d6;
-  --scrollbar-track: #eef4e8;
-  --scrollbar-thumb: #8a7a5a;
-  --scrollbar-hover: #6b573a;
-  --bg-a: #2e8b2e;
-  --bg-b: #2e6bb8;
-  --bg-c: #7b3fa0;
-  --grid-color: rgba(51, 48, 42, 0.05);
-  --scanline-band: rgba(51, 48, 42, 0.03);
-  --bg-layer-opacity: 0.16;
+  color-scheme: light;
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-high: #e9eeec;
+  --border: #ced8d3;
+  --fg: #182722;
+  --muted: #43574d;
+  --accent: #146b4d;
+  --accent-hover: #0d533a;
+  --green: #146b4d;
+  --purple: #285a96;
+  --pink: #a83955;
+  --orange: #865514;
+  --glow: rgb(20 107 77 / 5%);
+  --glow-strong: rgb(20 107 77 / 10%);
+  --code-bg: #edf2ef;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans), "Courier New", monospace;
+  font-family: var(--font-geist-mono), monospace;
 }
 
-/* ===== ANIMATED BACKGROUND LAYERS ===== */
-.bg-layers {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* 1. Slow animated Minecraft gradient */
-.bg-gradient {
-  position: absolute;
-  inset: -50%;
-  background: linear-gradient(
-    120deg,
-    var(--bg) 0%,
-    var(--bg-a) 25%,
-    var(--bg-b) 50%,
-    var(--bg-c) 75%,
-    var(--bg) 100%
-  );
-  background-size: 200% 200%;
-  opacity: var(--bg-layer-opacity);
-  filter: blur(60px);
-  animation: bg-gradient 28s ease-in-out infinite;
-}
-
-/* 2. Drifting pixel grid / fog */
-.bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--grid-color) 1.5px, transparent 1.5px);
-  background-size: 44px 44px;
-  animation: grid-drift 60s linear infinite;
-}
-
-/* 3. Floating Minecraft block pixels */
-.bg-blocks::before,
-.bg-blocks::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  border-radius: 0;
-  animation: float-up 20s linear infinite;
-}
-
-.bg-blocks::before {
+::selection {
   background: var(--accent);
-  opacity: 0.35;
-  box-shadow:
-    14vw 18vh 10px 3px var(--bg-a),
-    78vw 16vh 10px 3px var(--bg-b),
-    64vw 55vh 10px 3px var(--bg-c),
-    32vw 80vh 10px 3px var(--orange),
-    88vw 64vh 10px 3px var(--purple),
-    20vw 40vh 10px 3px var(--pink),
-    49vw 90vh 10px 3px var(--bg-b),
-    6vw 30vh 10px 3px var(--bg-a),
-    55vw 8vh 10px 3px var(--bg-c),
-    42vw 62vh 10px 3px var(--orange);
+  color: var(--bg);
 }
 
-.bg-blocks::after {
-  background: var(--bg-b);
-  opacity: 0.22;
-  transform: scale(0.6);
-  animation-duration: 30s;
-  animation-delay: -15s;
-  box-shadow:
-    8vw 60vh 10px 3px var(--purple),
-    60vw 30vh 10px 3px var(--accent),
-    90vw 88vh 10px 3px var(--pink),
-    25vw 15vh 10px 3px var(--bg-c),
-    70vw 70vh 10px 3px var(--orange);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-/* 4. Scanline / CRT sweep */
-.bg-scanline {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--scanline-band) 0px,
-    var(--scanline-band) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-  opacity: 0.5;
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-.bg-scanline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 18%;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--scanline-band) 40%,
-    transparent
-  );
-  animation: scanline-sweep 8s ease-in-out infinite;
+button {
+  cursor: pointer;
 }
 
-@keyframes bg-gradient {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-200%);
 }
 
-@keyframes grid-drift {
-  from { background-position: 0 0; }
-  to { background-position: 0 44px; }
+.skip-link:focus {
+  transform: translateY(0);
 }
 
-@keyframes float-up {
-  0% { transform: translateY(110vh); }
-  100% { transform: translateY(-110vh); }
-}
-
-@keyframes scanline-sweep {
-  0% { transform: translateY(-30%); opacity: 0; }
-  15% { opacity: 0.6; }
-  85% { opacity: 0.6; }
-  100% { transform: translateY(620%); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-gradient,
-  .bg-grid,
-  .bg-scanline,
-  .bg-scanline::after {
-    animation: none;
-  }
-  .bg-blocks::before,
-  .bg-blocks::after {
-    animation: none;
-    display: none;
-  }
-}
-
-/* ===== GAME BOY / LCD EFFECTS ===== */
-
-/* Phosphor / LCD text glow (Minecraft: crisp pixel, minimal glow) */
-.lcd-glow {
-  text-shadow: 0 0 6px var(--glow);
-}
-
-.lcd-glow-strong {
-  text-shadow: 0 0 8px var(--glow-strong);
-}
-
-/* Cursor blink */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #55aa3a, #3a76d8, #9c6ad8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 6px var(--glow));
-}
-
-.light .gradient-text {
-  background: linear-gradient(135deg, #2e8b2e, #2e6bb8, #7b3fa0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: none;
-}
-
-/* Glow effect (blocky, minimal) */
-.glow {
-  box-shadow: 0 0 12px var(--glow);
-  border: 2px solid var(--border);
-}
-
-.light .glow {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border: 2px solid var(--border);
-}
-
-/* ===== GAME BOY UI COMPONENTS ===== */
-
-/* Terminal / Screen window */
+/* Keep the shared component names used throughout the documentation. */
 .terminal-window {
-  background:
-    linear-gradient(180deg, var(--surface-high) 0%, var(--surface) 100%);
-  border: 3px solid var(--border);
-  border-radius: 0;
+  min-width: 0;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   overflow: hidden;
-  font-family: var(--font-mono), "Courier New", monospace;
-  box-shadow:
-    inset 0 0 24px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 6px 24px rgba(0, 0, 0, 0.35);
-}
-
-.light .terminal-window {
-  background:
-    linear-gradient(180deg, var(--code-bg) 0%, var(--surface) 100%);
-  box-shadow:
-    inset 0 0 16px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 4px 14px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 15%);
 }
 
 .terminal-header {
-  background: var(--surface-high);
-  padding: 10px 16px;
   display: flex;
   align-items: center;
   gap: 8px;
-  border-bottom: 2px solid var(--border);
-  border-radius: 0;
-  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.light .terminal-header {
-  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.05);
+  min-height: 48px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .terminal-dot {
-  width: 11px;
-  height: 11px;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  box-shadow:
-    inset 0 0 4px rgba(255, 255, 255, 0.45),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.35);
 }
 
-.light .terminal-dot {
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  box-shadow:
-    inset 0 0 4px rgba(255, 255, 255, 0.6),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.25);
-}
-
-/* Unified terminal body — padding, type, subtle CRT scanline texture */
 .terminal-body {
-  padding: 16px;
-  font-family: var(--font-mono), "Courier New", monospace;
-  font-size: 0.75rem;
-  line-height: 1.7;
-  color: var(--fg);
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      var(--scanline-band) 0px,
-      var(--scanline-band) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 40%);
+  padding: 20px;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .terminal-body {
-    background: none;
-  }
-}
-
-/* Standalone CRT scanline texture (for custom terminal bodies) */
 .terminal-crt {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      var(--scanline-band) 0px,
-      var(--scanline-band) 1px,
-      transparent 1px,
-      transparent 4px
-    );
+  background: var(--code-bg);
+  overflow-wrap: anywhere;
 }
 
-/* Minecraft block border */
-.gb-border {
-  border: 3px solid var(--border);
-  border-radius: 0;
-  position: relative;
+.gb-border, .gb-border-accent {
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 .gb-border-accent {
-  border: 3px solid var(--accent);
-  border-radius: 0;
-  box-shadow: 0 0 12px var(--glow);
+  border-color: var(--accent);
 }
 
-.light .gb-border-accent {
-  box-shadow: none;
+.gb-btn, .gb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 12px 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
-/* Minecraft block button style */
 .gb-btn {
-  border: 2px solid var(--accent);
-  border-radius: 0;
-  padding: 10px 24px;
-  font-family: var(--font-mono), "Courier New", monospace;
-  font-weight: bold;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: all 0.15s;
-  box-shadow: 0 3px 0 var(--border), 0 0 10px var(--glow);
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.gb-btn-secondary {
+  border-color: var(--border);
+  color: var(--fg);
+  background: var(--surface);
 }
 
 .gb-btn:hover {
-  background: var(--accent);
-  color: var(--bg);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--border), 0 0 14px var(--glow-strong);
-}
-
-.gb-btn:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 var(--border);
-}
-
-.light .gb-btn {
-  box-shadow: 0 2px 0 var(--border);
-}
-
-.light .gb-btn:hover {
-  box-shadow: 0 3px 0 var(--border), 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Minecraft block secondary button */
-.gb-btn-secondary {
-  border: 2px solid var(--border);
-  border-radius: 0;
-  padding: 10px 24px;
-  font-family: var(--font-mono), "Courier New", monospace;
-  font-weight: bold;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: all 0.15s;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
 }
 
 .gb-btn-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
-.gb-btn-secondary:active {
-  transform: translateY(1px);
+.gb-btn:active, .gb-btn-secondary:active {
+  transform: translateY(0);
+}
+
+.gb-label, .gb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  background: var(--surface);
+}
+
+.gb-screen {
+  min-width: 0;
+}
+
+.gradient-text {
+  color: var(--accent);
+}
+
+.glow {
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px var(--glow);
+}
+
+.home-hero {
+  min-height: calc(100svh - 72px);
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
+  background: radial-gradient(ellipse at 75% 40%, var(--glow-strong), transparent 65%);
+}
+
+.hero-heading {
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.065em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.section-label {
+  margin-bottom: 16px;
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.feature-card p {
+  flex: 1;
+}
+
+.feature-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.editor-code {
+  counter-reset: line;
+  white-space: pre;
+  overflow-x: auto;
+  padding: 24px 16px;
+  font-size: 0.8125rem;
+  line-height: 2;
+  tab-size: 4;
+}
+
+.editor-line {
+  display: block;
+}
+
+.editor-line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 24px;
+  margin-right: 20px;
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+
+.install-command {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.install-command code {
+  min-width: 0;
+}
+
+.docs-content h1 {
+  color: var(--fg);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+
+.docs-content p {
+  line-height: 1.8;
+}
+
+.docs-content .text-yuki-border {
+  color: var(--muted);
+}
+
+.docs-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.docs-content .terminal-window {
   box-shadow: none;
 }
 
-/* Minecraft block label style */
-.gb-label {
-  border: 2px solid var(--accent);
-  border-radius: 0;
-  padding: 4px 14px;
-  font-family: var(--font-mono), "Courier New", monospace;
-  font-size: 0.7rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  background: var(--surface);
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
-/* Minecraft block screen border */
-.gb-screen {
-  background: var(--surface);
-  border: 3px solid var(--border);
-  border-radius: 0;
-  padding: 3px;
-  box-shadow:
-    inset 0 0 14px rgba(0, 0, 0, 0.15),
-    0 6px 24px rgba(0, 0, 0, 0.4),
-    0 0 0 6px var(--surface-high),
-    0 0 0 9px var(--border);
+.background-game {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.4;
+  mask-image: linear-gradient(to right, #000, rgb(0 0 0 / 72%) 24%, rgb(0 0 0 / 72%) 76%, #000);
 }
 
-.light .gb-screen {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.light .background-game {
+  opacity: 0.48;
 }
 
-/* Minecraft block tag */
-.gb-tag {
+
+.background-game-control {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 0;
-  padding: 4px 10px;
-  font-family: var(--font-mono), "Courier New", monospace;
-  font-size: 0.7rem;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.background-game-control:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
+.site-footer {
+  padding-bottom: 64px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 0;
+@media (prefers-reduced-motion: reduce) {
+  .background-game-control { display: none; }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-hover);
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Code blocks */
-.light code {
-  color: var(--green);
+[data-enter] {
+  animation: enter 600ms ease-out both;
 }
 
-.light pre {
-  background: var(--code-bg);
+@media (max-width: 639px) {
+  .home-hero { padding: 48px 0; }
+  .editor-code { font-size: 0.75rem; padding: 20px 8px; }
+  .editor-line::before { margin-right: 12px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }

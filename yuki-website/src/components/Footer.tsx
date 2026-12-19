@@ -2,18 +2,13 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 bg-yuki-surface/30">
+    <footer className="site-footer relative z-10 border-t border-yuki-border bg-yuki-surface/30">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        {/* Decorative divider */}
-        <div className="mb-8 text-center font-mono text-xs text-yuki-border select-none">
-          ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★
-        </div>
-
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
             <Link href="/" className="font-mono text-sm font-bold text-yuki-accent lcd-glow">
-              ★ YUKI.ide
+              &gt;_ yuki.ide
             </Link>
             <p className="mt-2 font-mono text-xs text-yuki-muted">
               &gt; Zero-dep terminal editor.
@@ -25,7 +20,7 @@ export default function Footer() {
           {/* Product */}
           <div>
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-accent">
-              ◆ PRODUCT
+              Product
             </h3>
             <ul className="mt-2 space-y-1.5">
               <li>
@@ -49,7 +44,7 @@ export default function Footer() {
           {/* Resources */}
           <div>
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-accent">
-              ◆ RESOURCES
+              Resources
             </h3>
             <ul className="mt-2 space-y-1.5">
               <li>
@@ -73,7 +68,7 @@ export default function Footer() {
           {/* Community */}
           <div>
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-yuki-accent">
-              ◆ COMMUNITY
+              Community
             </h3>
             <ul className="mt-2 space-y-1.5">
               <li>
@@ -100,8 +95,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-4 text-center font-mono text-[10px] text-yuki-border">
-          ★ Built with Python stdlib. Zero dependencies. All the way down. ★
+        <div className="mt-8 border-t border-yuki-border pt-6 font-mono text-xs text-yuki-muted">
+          yuki.ide <span aria-hidden="true">/</span> A terminal editor built with Python.
         </div>
       </div>
     </footer>

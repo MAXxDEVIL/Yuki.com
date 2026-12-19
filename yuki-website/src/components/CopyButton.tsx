@@ -26,7 +26,7 @@ export default function CopyButton({ text, className = "" }: { text: string; cla
   return (
     <button
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-md border border-yuki-border bg-yuki-bg/50 px-2.5 py-1 text-xs font-medium text-yuki-muted transition-all hover:border-yuki-accent/40 hover:bg-yuki-surface hover:text-yuki-text ${className}`}
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded border border-yuki-border bg-yuki-bg/50 px-3 py-2 text-xs font-medium text-yuki-muted transition-colors hover:border-yuki-accent/40 hover:bg-yuki-surface hover:text-yuki-text ${className}`}
       title="Copy to clipboard"
     >
       {copied ? (

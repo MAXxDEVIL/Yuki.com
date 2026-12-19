@@ -39,15 +39,23 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
 
   return (
-    <div className="mx-auto flex max-w-6xl gap-0 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 lg:flex-row">
+      <details className="rounded border border-yuki-border bg-yuki-surface p-4 lg:hidden">
+        <summary className="cursor-pointer py-2 text-sm text-yuki-accent">Documentation / navigation</summary>
+        <nav aria-label="Mobile documentation" className="mt-3 grid sm:grid-cols-2">
+          {docSections.flatMap((section) => section.items).map((item) => (
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={`flex min-h-11 items-center px-2 text-sm hover:text-yuki-accent ${pathname === item.href ? "text-yuki-accent" : "text-yuki-muted"}`}>{item.label}</Link>
+          ))}
+        </nav>
+      </details>
       {/* Sidebar */}
-      <aside className="hidden w-60 shrink-0 border-r-2 border-yuki-border pr-6 lg:block">
-        <nav className="sticky top-20 space-y-6">
+      <aside className="hidden w-60 shrink-0 border-r border-yuki-border pr-6 lg:block">
+        <nav aria-label="Documentation" className="sticky top-24 max-h-[calc(100svh-7rem)] space-y-6 overflow-y-auto pb-4">
           {docSections.map((section) => (
             <div key={section.title}>
-              <h4 className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-yuki-accent">
-                ◆ {section.title}
-              </h4>
+              <p className="mb-2 font-mono text-xs tracking-widest text-yuki-muted">
+                / {section.title.toLowerCase()}
+              </p>
               <ul className="space-y-0.5">
                 {section.items.map((item) => {
                   const active = pathname === item.href;
@@ -55,13 +63,14 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className={`block px-3 py-1.5 font-mono text-xs transition-all rounded-lg ${
+                        aria-current={active ? "page" : undefined}
+                        className={`flex min-h-11 items-center border-l px-3 py-2 font-mono text-xs transition-colors rounded-r ${
                           active
-                            ? "text-yuki-bg bg-yuki-accent font-bold shadow-[0_0_10px_var(--glow)]"
-                            : "text-yuki-muted hover:text-yuki-accent hover:bg-yuki-surface"
+                            ? "text-yuki-accent bg-yuki-surface border-yuki-accent"
+                            : "text-yuki-muted border-transparent hover:text-yuki-accent hover:bg-yuki-surface"
                         }`}
                       >
-                        {active ? `▶ ${item.label}` : item.label}
+                        {item.label}
                       </Link>
                     </li>
                   );
@@ -73,8 +82,8 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       </aside>
 
       {/* Content */}
-      <div className="min-w-0 flex-1 pl-0 lg:pl-8">
-        <article className="max-w-none">
+      <div className="min-w-0 flex-1">
+        <article className="docs-content max-w-none">
           {children}
         </article>
       </div>
