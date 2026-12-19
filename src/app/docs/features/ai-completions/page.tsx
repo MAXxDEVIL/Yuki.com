@@ -30,9 +30,9 @@ export default function AICompletionsPage() {
             {"\n\n"}
             <span className="text-yuki-muted"># Navigate to Suggestions section</span>
             {"\n"}
-            <span className="text-yuki-muted"># Select "Auto-suggest"</span>
+            <span className="text-yuki-muted"># Select &quot;Auto-suggest&quot;</span>
             {"\n"}
-            <span className="text-yuki-muted"># (Default is "off")</span>
+            <span className="text-yuki-muted"># (Default is &quot;off&quot;)</span>
           </code>
         </pre>
       </div>

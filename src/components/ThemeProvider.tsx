@@ -22,13 +22,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   // Read saved preference or system preference on mount
   useEffect(() => {
-    const saved = localStorage.getItem("yuki-theme") as Theme | null;
-    if (saved) {
-      setTheme(saved);
-    } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-      setTheme("light");
-    }
-    setMounted(true);
+    queueMicrotask(() => {
+      const saved = localStorage.getItem("yuki-theme") as Theme | null;
+      if (saved) {
+        setTheme(saved);
+      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        setTheme("light");
+      }
+      setMounted(true);
+    });
   }, []);
 
   // Apply theme class to <html> and persist
