@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languages, yukiVersion } from "@/data/yuki";
 import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "YUKI.ide — Zero-Dependency Terminal Text Editor",
   description:
-    "A zero-dependency terminal text editor powered by Python stdlib. Syntax highlighting for 17 languages, 15 built-in themes, git integration, AI completions, and more.",
+    `YUKI v${yukiVersion}: a terminal editor with no external Python packages, ${languages.length} language and file-format modes, 15 themes, Git integration, and optional native acceleration.`,
   keywords: ["terminal", "text editor", "python", "TUI", "code editor", "IDE"],
 };
 

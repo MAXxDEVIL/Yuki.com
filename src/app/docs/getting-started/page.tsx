@@ -1,4 +1,5 @@
 import CopyButton from "@/components/CopyButton";
+import { yukiVersion } from "@/data/yuki";
 
 const INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/the-priyankaa/YUKI-ide/main/install.sh | bash";
 
@@ -10,7 +11,7 @@ export default function GettingStartedPage() {
         ▸ GETTING STARTED
       </h1>
       <p className="mt-2 font-mono text-sm text-yuki-muted">
-        # Install YUKI.ide in one command.
+        # Install YUKI.ide in one command. Current source version: {yukiVersion}.
       </p>
 
       {/* Platform support */}
@@ -36,43 +37,12 @@ export default function GettingStartedPage() {
           </code>
         </pre>
       </div>
-
-      {/* Install with make */}
-      <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ INSTALL WITH MAKE</h2>
-      <p className="mt-2 pl-4 font-mono text-xs text-yuki-muted">
-        &gt; Clone and use make:
+      <p className="mt-3 pl-4 font-mono text-xs text-yuki-muted">
+        &gt; Installs to <span className="text-yuki-text">~/.local/bin/yuki</span> (no sudo). Uses a release binary when available, otherwise falls back to a source install.
       </p>
 
-      <div className="relative mt-3 ml-4 overflow-x-auto gb-border bg-yuki-surface p-4">
-        <div className="absolute right-3 top-3">
-          <CopyButton text="git clone https://github.com/the-priyankaa/YUKI-ide.git && cd YUKI-ide && make install" />
-        </div>
-        <pre className="font-mono text-xs">
-          <code>
-            <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">git clone https://github.com/the-priyankaa/YUKI-ide.git</span>
-            {"\n"}
-            <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">cd YUKI-ide</span>
-            {"\n"}
-            <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">make install</span>
-            {"\n\n"}
-            <span className="text-yuki-muted"># Check optional OS helpers</span>
-            {"\n"}
-            <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">make deps</span>
-            {"\n\n"}
-            <span className="text-yuki-muted"># Auto-install missing helpers</span>
-            {"\n"}
-            <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">make deps-fix</span>
-          </code>
-        </pre>
-      </div>
-
       {/* Run it */}
-      <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ START GAME</h2>
+      <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ LAUNCH</h2>
       <p className="mt-2 pl-4 font-mono text-xs text-yuki-muted">
         &gt; Launch with or without a file:
       </p>
@@ -80,33 +50,58 @@ export default function GettingStartedPage() {
       <div className="mt-3 ml-4 overflow-x-auto gb-border bg-yuki-surface p-4">
         <pre className="font-mono text-xs">
           <code>
+            <span className="text-yuki-muted"># ── Open YUKI ──</span>
+            {"\n"}
+            <span className="text-yuki-accent">$</span>{" "}
+            <span className="text-yuki-text">yuki</span>
+            {"\n\n"}
             <span className="text-yuki-muted"># ── Open a file ──</span>
             {"\n"}
             <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">stdedit myfile.py</span>
+            <span className="text-yuki-text">yuki myfile.py</span>
             {"\n\n"}
             <span className="text-yuki-muted"># ── Open with file tree ──</span>
             {"\n"}
             <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">stdedit myfile.py --tree</span>
+            <span className="text-yuki-text">yuki myfile.py --tree</span>
             {"\n\n"}
             <span className="text-yuki-muted"># ── Open a project directory ──</span>
             {"\n"}
             <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">stdedit --project ./my-project</span>
-            {"\n\n"}
-            <span className="text-yuki-muted"># ── No file = welcome screen ──</span>
+            <span className="text-yuki-text">yuki --project ./my-project</span>
+          </code>
+        </pre>
+      </div>
+
+      {/* Update / uninstall */}
+      <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ UPDATE / UNINSTALL</h2>
+      <div className="mt-3 ml-4 overflow-x-auto gb-border bg-yuki-surface p-4">
+        <pre className="font-mono text-xs">
+          <code>
+            <span className="text-yuki-accent">$</span>{" "}
+            <span className="text-yuki-text">yuki --version</span>
             {"\n"}
             <span className="text-yuki-accent">$</span>{" "}
-            <span className="text-yuki-text">stdedit</span>
+            <span className="text-yuki-text">yuki update</span>
+            {"\n"}
+            <span className="text-yuki-accent">$</span>{" "}
+            <span className="text-yuki-text">yuki uninstall</span>
           </code>
         </pre>
       </div>
 
       {/* Requirements */}
+      <p className="mt-3 pl-4 font-mono text-xs text-yuki-muted">
+        The current source implementation of yuki update prints reinstall guidance; it does
+        not download an update itself. Rerun the installer for the latest available binary.
+        For a source checkout, run git pull, then cd core and make install.
+      </p>
+      <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ SOURCE INSTALL</h2>
+      <pre className="mt-3 ml-4 overflow-x-auto gb-border bg-yuki-surface p-4 font-mono text-xs"><code>{"git clone https://github.com/the-priyankaa/YUKI-ide.git\ncd YUKI-ide/core\nmake install"}</code></pre>
       <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ REQUIREMENTS</h2>
       <ul className="mt-2 ml-4 space-y-1.5 font-mono text-xs text-yuki-muted">
-        <li>→ Python 3.8 or later</li>
+        <li>→ Python 3.9 or later for source installs</li>
+        <li>→ Source fallback requires git and make; native builds require the relevant C/Rust toolchain</li>
         <li>→ macOS or Linux (Windows coming soon)</li>
         <li>→ No external Python packages (stdlib only)</li>
         <li>→ Optional: zenity for native file dialogs</li>

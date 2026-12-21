@@ -23,6 +23,10 @@ export default function ExtensionsPage() {
       </div>
 
       <h2 className="mt-8 text-xl font-semibold">Extension Template</h2>
+      <p className="mt-2 text-yuki-muted">
+        Extensions use setup(api) or register(api), with isolated error handling.
+        The dashboard lists discovered extensions without importing them; CLI options explicitly load them.
+      </p>
       <div className="mt-4 overflow-x-auto rounded-lg border border-yuki-border bg-yuki-surface p-4">
         <pre className="font-mono text-sm">
           <code>
@@ -41,16 +45,18 @@ export default function ExtensionsPage() {
             <span className="text-yuki-orange">&quot;Does something cool&quot;</span>
             <span className="text-yuki-text">)</span>
             {"\n\n"}
+            {"    "}
             <span className="text-yuki-accent">def</span>{" "}
             <span className="text-yuki-green">on_save</span>
             <span className="text-yuki-text">(editor):</span>
             {"\n"}
-            {"    "}
+            {"        "}
             <span className="text-yuki-muted"># your logic here</span>
             {"\n"}
-            {"    "}
+            {"        "}
             <span className="text-yuki-accent">pass</span>
             {"\n\n"}
+            {"    "}
             <span className="text-yuki-text">api.</span>
             <span className="text-yuki-green">bind_key</span>
             <span className="text-yuki-text">(</span>
@@ -63,6 +69,7 @@ export default function ExtensionsPage() {
             <span className="text-yuki-orange">&quot;Ctrl-R pressed&quot;</span>
             <span className="text-yuki-text">))</span>
             {"\n"}
+            {"    "}
             <span className="text-yuki-text">api.</span>
             <span className="text-yuki-green">add_status</span>
             <span className="text-yuki-text">(</span>
@@ -135,22 +142,22 @@ export default function ExtensionsPage() {
             <span className="text-yuki-muted"># Load a single extension by name</span>
             {"\n"}
             <span className="text-yuki-green">$</span>{" "}
-            <span className="text-yuki-text">stdedit myfile.py --extension my_ext</span>
+            <span className="text-yuki-text">yuki myfile.py --extension my_ext</span>
             {"\n\n"}
             <span className="text-yuki-muted"># Load a specific file</span>
             {"\n"}
             <span className="text-yuki-green">$</span>{" "}
-            <span className="text-yuki-text">stdedit myfile.py --extension-file /path/to/ext.py</span>
+            <span className="text-yuki-text">yuki myfile.py --extension-file /path/to/ext.py</span>
             {"\n\n"}
             <span className="text-yuki-muted"># Load all discovered extensions</span>
             {"\n"}
             <span className="text-yuki-green">$</span>{" "}
-            <span className="text-yuki-text">stdedit myfile.py --all-extensions</span>
+            <span className="text-yuki-text">yuki myfile.py --all-extensions</span>
             {"\n\n"}
             <span className="text-yuki-muted"># List discovered extensions</span>
             {"\n"}
             <span className="text-yuki-green">$</span>{" "}
-            <span className="text-yuki-text">stdedit --list-extensions</span>
+            <span className="text-yuki-text">yuki --list-extensions</span>
           </code>
         </pre>
       </div>

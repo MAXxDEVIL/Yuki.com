@@ -1,3 +1,5 @@
+import { languages } from "@/data/yuki";
+
 export default function FeaturesPage() {
   return (
     <div>
@@ -70,9 +72,9 @@ export default function FeaturesPage() {
 
         {/* Syntax Highlighting */}
         <section>
-          <h2 className="text-2xl font-semibold">Syntax Highlighting — 17 Languages</h2>
+          <h2 className="text-2xl font-semibold">Syntax Highlighting — {languages.length} Language &amp; File-Format Modes</h2>
           <div className="mt-4 flex flex-wrap gap-2">
-            {["Python", "JavaScript", "TypeScript", "HTML", "CSS", "C", "C++", "Java", "Rust", "Go", "JSON", "YAML", "Markdown", "Shell", "SQL", "XML", "Plaintext"].map(
+            {languages.map(({ name }) => name).map(
               (lang) => (
                 <span
                   key={lang}
@@ -92,7 +94,7 @@ export default function FeaturesPage() {
             <li className="flex items-start gap-3">
               <span className="mt-1 text-yuki-accent">→</span>
               <div>
-                <strong className="text-yuki-text">Welcome Dashboard</strong> — find file, open folder, new file, recent files, extensions, settings, help
+                <strong className="text-yuki-text">Welcome Dashboard</strong> — find file, open folder, folder-first new file, recent files, extension discovery, restore session, settings, help, and quit. Ctrl+1 returns from overlays.
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -110,7 +112,7 @@ export default function FeaturesPage() {
             <li className="flex items-start gap-3">
               <span className="mt-1 text-yuki-accent">→</span>
               <div>
-                <strong className="text-yuki-text">Quick Open</strong> (Ctrl-O) — fuzzy file search with background indexing
+                <strong className="text-yuki-text">Quick Open</strong> (Ctrl-O) — fuzzy search with background indexing and matching, nearest-first ranking, and live-screen overlays
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -122,7 +124,7 @@ export default function FeaturesPage() {
             <li className="flex items-start gap-3">
               <span className="mt-1 text-yuki-accent">→</span>
               <div>
-                <strong className="text-yuki-text">Image Viewer</strong> — PNG/BMP/PPM via half-block truecolor; JPEG/GIF/WebP through Kitty/iTerm2 graphics
+                <strong className="text-yuki-text">Image Viewer</strong> — PNG/BMP/PPM via half-block rendering; JPEG/GIF/WebP/HEIC/SVG through compatible terminal graphics protocols
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -179,6 +181,16 @@ export default function FeaturesPage() {
 
         {/* Performance */}
         <section>
+          <h2 className="text-2xl font-semibold">Native Acceleration</h2>
+          <p className="mt-2 text-yuki-muted">
+            Python handles the UI, configuration, extensions, and integrations. The C core
+            provides buffer, piece-tree, mmap, and undo operations. Optional Rust acceleration
+            handles Quick Open fuzzy search and ranking through C ABI and Python ctypes,
+            with an ASCII fast path and no third-party Rust crates. Python fallback remains
+            available when the library is missing or YUKI_RUST=0.
+          </p>
+        </section>
+        <section>
           <h2 className="text-2xl font-semibold">Performance</h2>
           <ul className="mt-4 space-y-3 text-yuki-muted">
             <li className="flex items-start gap-3">
@@ -207,6 +219,11 @@ export default function FeaturesPage() {
           <h2 className="text-2xl font-semibold">Run Current File</h2>
           <p className="mt-2 text-yuki-muted">
             Press <code className="text-yuki-green">F5</code> or <code className="text-yuki-green">Ctrl-Enter</code> to launch the current file in an external terminal with the right runtime per extension (Python, Node/tsx, gcc/g++, rustc, go, etc.). Output is indented inside a boxed frame with exit status.
+          </p>
+          <p className="mt-2 text-yuki-muted">
+            Long command and file lines wrap inside the frame. The bottom bar shows the exit
+            code; press r to rerun or Enter to close. Interactive/curses programs are not
+            rendered through the output pipe.
           </p>
         </section>
       </div>

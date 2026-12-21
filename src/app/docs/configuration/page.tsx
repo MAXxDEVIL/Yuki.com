@@ -85,6 +85,11 @@ export default function ConfigurationPage() {
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">Accessing Settings</h2>
+      <p className="mt-2 text-yuki-muted">
+        Auto-save, theme, and font family start collapsed. Space, Enter, or a header click
+        expands a section; opening another closes the previous one. Space activates an
+        option exclusively. Ctrl+1 returns to the dashboard.
+      </p>
       <div className="mt-4 overflow-x-auto rounded-lg border border-yuki-border bg-yuki-surface p-4">
         <pre className="font-mono text-sm">
           <code>

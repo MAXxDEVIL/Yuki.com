@@ -11,6 +11,13 @@ Website for [YUKI.ide](https://github.com/the-priyankaa/YUKI-ide) — a zero-dep
 
 ## File structure
 
+Editor information is verified against [YUKI main at dc21a11](https://github.com/the-priyankaa/YUKI-ide/tree/dc21a11).
+The source version is **0.1.1**, with **55 language and file-format modes**
+(including plaintext fallback), 15 themes, and optional C/Rust acceleration.
+`src/data/yuki.ts` holds the shared version, source reference, and complete language list;
+homepage, metadata, and docs use it to keep counts consistent. Main-branch features may
+differ from published binaries. The upstream README's 17-language count is stale.
+
 ```text
 Yuki.com/
 ├── .gitignore                        # Ignored build output, deps, env files
@@ -25,6 +32,7 @@ Yuki.com/
 ├── AGENTS.md / CLAUDE.md
 ├── public/                           # Static SVG assets
 └── src/
+    ├── data/yuki.ts                  # Verified editor version and language catalog
     ├── app/
     │   ├── layout.tsx                # Root layout: fonts, ThemeProvider, Navbar, games, Footer
     │   ├── page.tsx                  # Home page

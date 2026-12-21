@@ -11,10 +11,14 @@ export default function CLIPage() {
         <pre className="font-mono text-sm">
           <code>
             <span className="text-yuki-green">$</span>{" "}
-            <span className="text-yuki-text">stdedit [file] [options]</span>
+            <span className="text-yuki-text">yuki [file] [options]</span>
           </code>
         </pre>
       </div>
+      <p className="mt-3 text-sm text-yuki-muted">
+        Running <code className="text-yuki-green">yuki</code> with no file or --project opens the welcome dashboard.
+        Source installs also expose the stdedit command.
+      </p>
 
       <h2 className="mt-8 text-xl font-semibold">Options</h2>
       <div className="mt-4 overflow-hidden rounded-lg border border-yuki-border">
@@ -70,50 +74,46 @@ export default function CLIPage() {
         </table>
       </div>
 
-      <h2 className="mt-8 text-xl font-semibold">Welcome Dashboard</h2>
-      <p className="mt-2 text-yuki-muted">
-        Running <code className="text-yuki-green">stdedit</code> with no file opens the welcome dashboard. Available options:
-      </p>
-      <div className="mt-4 space-y-2 text-yuki-muted">
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">F</code>
-          <span>Find File</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">O</code>
-          <span>Open Folder (native dialog)</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">N</code>
-          <span>New File (folder-first picker)</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">R</code>
-          <span>Recent Files (multi-file picker)</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">E</code>
-          <span>Extensions (discovery-only listing)</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">S</code>
-          <span>Restore Session</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">C</code>
-          <span>Settings</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">H</code>
-          <span>Help</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <code className="w-12 text-right text-yuki-green">Q</code>
-          <span>Quit</span>
-        </div>
+      <h2 className="mt-8 text-xl font-semibold">Commands</h2>
+      <div className="mt-4 overflow-hidden rounded-lg border border-yuki-border">
+        <table className="w-full text-sm">
+          <tbody>
+            <tr className="border-b border-yuki-border/50">
+              <td className="px-4 py-2 font-mono text-xs text-yuki-green">yuki --version</td>
+              <td className="px-4 py-2 text-yuki-muted">Show installed version</td>
+            </tr>
+            <tr className="border-b border-yuki-border/50">
+              <td className="px-4 py-2 font-mono text-xs text-yuki-green">yuki update</td>
+              <td className="px-4 py-2 text-yuki-muted">Print update/reinstall guidance in the current source implementation</td>
+            </tr>
+            <tr>
+              <td className="px-4 py-2 font-mono text-xs text-yuki-green">yuki uninstall</td>
+              <td className="px-4 py-2 text-yuki-muted">Remove ~/.local/bin/yuki; source installs use make uninstall from core/</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <h2 className="mt-8 text-xl font-semibold">Make Commands</h2>
+      <h2 className="mt-8 text-xl font-semibold">Welcome Dashboard</h2>
+      <p className="mt-2 text-yuki-muted">
+        Running <code className="text-yuki-green">yuki</code> with no file opens the welcome dashboard. Use ↑/↓ to navigate, Enter/Space to activate, or these keys:
+      </p>
+      <div className="mt-4 space-y-2 text-yuki-muted">
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">F</code><span>Find File</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">O</code><span>Open Folder (native dialog)</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">N</code><span>New File (folder-first picker)</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">R</code><span>Recent Files (multi-file picker)</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">E</code><span>Extensions (discovery-only listing)</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">S</code><span>Restore Session</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">C</code><span>Settings</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">H</code><span>Help</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">Q</code><span>Quit</span></div>
+        <div className="flex items-center gap-3"><code className="w-12 text-right text-yuki-green">Ctrl+1</code><span>Return to dashboard from overlays</span></div>
+      </div>
+
+      <h2 className="mt-8 text-xl font-semibold">Make Commands (source)</h2>
+      <p className="mt-2 text-yuki-muted">Run these from the upstream core/ directory. Source updates use git pull followed by make install in core/.</p>
+      <pre className="mt-4 overflow-x-auto rounded-lg border border-yuki-border bg-yuki-surface p-4 text-sm"><code>{"make build-c     # build the C core\nmake build-rust  # build optional Rust library (requires cargo)\nmake test-c      # C core tests\nmake test-rust   # Rust tests\nmake bench      # C/Python buffer benchmark\nmake bench-rust # Quick Open Python/Rust benchmark\nmake clean      # remove build/cache artifacts"}</code></pre>
       <div className="mt-4 overflow-hidden rounded-lg border border-yuki-border">
         <table className="w-full text-sm">
           <thead>
@@ -129,7 +129,7 @@ export default function CLIPage() {
             </tr>
             <tr className="border-b border-yuki-border/50">
               <td className="px-4 py-2 font-mono text-xs text-yuki-green">make test</td>
-              <td className="px-4 py-2 text-yuki-muted">Run all tests (628 tests)</td>
+              <td className="px-4 py-2 text-yuki-muted">Run Python tests (builds the C core)</td>
             </tr>
             <tr className="border-b border-yuki-border/50">
               <td className="px-4 py-2 font-mono text-xs text-yuki-green">make proof</td>

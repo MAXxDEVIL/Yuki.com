@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { yukiVersion } from "@/data/yuki";
 
 export default function Footer() {
   return (
@@ -13,7 +14,9 @@ export default function Footer() {
             <p className="mt-2 font-mono text-xs text-yuki-muted">
               &gt; Zero-dep terminal editor.
               <br />
-              &gt; Python stdlib only.
+              &gt; No external Python packages.
+              <br />
+              &gt; YUKI v{yukiVersion}
             </p>
           </div>
 
@@ -96,7 +99,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 border-t border-yuki-border pt-6 font-mono text-xs text-yuki-muted">
-          yuki.ide <span aria-hidden="true">/</span> A terminal editor built with Python.
+          yuki.ide <span aria-hidden="true">/</span> A Python terminal editor with optional C and Rust acceleration.
         </div>
       </div>
     </footer>

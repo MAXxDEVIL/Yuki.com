@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { yukiSource, yukiVersion } from "@/data/yuki";
 
 export default function DocsPage() {
   return (
@@ -8,7 +9,11 @@ export default function DocsPage() {
         Yuki documentation
       </h1>
       <p className="mt-2 font-mono text-sm text-yuki-muted">
-        A zero-dependency terminal text editor. Python stdlib only.
+        YUKI v{yukiVersion}: a terminal editor with no external Python packages and optional C/Rust acceleration.
+      </p>
+      <p className="mt-3 text-sm text-yuki-muted">
+        Documentation checked against <a href={yukiSource} className="text-yuki-accent hover:underline">main at dc21a11</a>.
+        The source version remains {yukiVersion}; main-branch features may differ from packaged releases.
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">

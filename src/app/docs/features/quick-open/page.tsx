@@ -8,7 +8,7 @@ export default function QuickOpenPage() {
 
       <h2 className="mt-8 text-xl font-semibold">Opening Quick Open</h2>
       <p className="mt-2 text-yuki-muted">
-        Press <code className="text-yuki-green">Ctrl-O</code> to open the Quick Open overlay.
+        Press <code className="text-yuki-green">Ctrl-O</code> to open the Quick Open overlay. It can also be launched from the welcome dashboard and paints over the live screen (dashboard or editor) instead of a blank page.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">How it Works</h2>
@@ -27,15 +27,24 @@ export default function QuickOpenPage() {
         </li>
         <li className="flex items-start gap-3">
           <span className="mt-1 text-yuki-accent">→</span>
-          <div>Results rank nearest files first (shallower paths beat deeper ties)</div>
+          <div>Results rank <strong className="text-yuki-text">nearest files first</strong> (shallower paths beat deeper ties)</div>
         </li>
         <li className="flex items-start gap-3">
           <span className="mt-1 text-yuki-accent">→</span>
-          <div>App-config / hidden dirs (.config, .ssh, Library, etc.) matched last but still searchable</div>
+          <div>App-config / hidden dirs (.config, .ssh, Library, etc.) match last but are still searchable</div>
+        </li>
+        <li className="flex items-start gap-3">
+          <span className="mt-1 text-yuki-accent">→</span>
+          <div>Repaints only when query, selection, or results change for smooth, flicker-free updates</div>
         </li>
       </ul>
 
       <h2 className="mt-8 text-xl font-semibold">Controls</h2>
+      <p className="mt-3 text-yuki-muted">
+        Dashboard searches use the home directory, with recent-files fallback. Esc or Enter
+        with an empty query returns to the dashboard when opened from there. Optional Rust
+        acceleration handles batch fuzzy ranking; YUKI_RUST=0 or a missing library uses Python.
+      </p>
       <div className="mt-4 space-y-2 text-yuki-muted">
         <div className="flex items-center gap-3">
           <code className="w-20 text-right text-yuki-green">Type</code>

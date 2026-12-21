@@ -16,7 +16,7 @@ export default function AICompletionsPage() {
           <li>Tab / Enter insert the highlighted candidate</li>
           <li>Esc dismisses the popup</li>
           <li>Scroll wheel moves the selection while the popup is open</li>
-          <li>No popup appears while the cursor is inside a double-quoted string</li>
+          <li>Neither popup nor AI ghost text appears inside a double-quoted string</li>
         </ul>
       </div>
 

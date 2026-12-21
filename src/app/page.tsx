@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { languages, yukiVersion, yukiSource } from "@/data/yuki";
 import CopyButton from "@/components/CopyButton";
 import { ArrowUpRight, GitBranch, Terminal, Zap, Palette, Search, FolderTree, Image, Bot, Rocket, Puzzle } from "lucide-react";
 
 const features = [
   { icon: Zap, title: "Zero dependencies", description: "Built with Python’s standard library. No extra packages to manage.", href: "/docs/getting-started", command: "python · stdlib" },
   { icon: Palette, title: "15 built-in themes", description: "From Catppuccin Mocha to Solarized Light. Make your editor your own.", href: "/docs/features/themes", command: ":theme" },
-  { icon: Search, title: "Syntax highlighting", description: "Language-aware color for Python, TypeScript, Rust, Go, and more.", href: "/docs/features/syntax-highlighting", command: "17 languages" },
+  { icon: Search, title: "Syntax highlighting", description: "Python, TypeScript, Kotlin, Dart, Vue, and more, plus build and configuration files.", href: "/docs/features/syntax-highlighting", command: `${languages.length} language & format modes` },
   { icon: FolderTree, title: "File explorer", description: "Search, create, rename, and organize files from your keyboard.", href: "/docs/features/file-explorer", command: "./src/" },
   { icon: GitBranch, title: "Git integration", description: "Stage changes, commit, switch branches, and push from the editor.", href: "/docs/features/git", command: "git status" },
   { icon: Image, title: "Image viewer", description: "View PNG, BMP, and PPM files directly in your terminal.", href: "/docs/features/image-viewer", command: "preview.png" },
@@ -49,7 +50,8 @@ export default function Home() {
                   Read the docs <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </div>
-              <p className="mt-6 text-sm text-yuki-muted">macOS + Linux <span aria-hidden="true" className="mx-2">/</span> Python stdlib only</p>
+              <p className="mt-6 text-sm text-yuki-muted">macOS + Linux <span aria-hidden="true" className="mx-2">/</span> No external Python packages</p>
+              <a href={yukiSource} className="mt-3 inline-block text-sm text-yuki-accent hover:underline">YUKI v{yukiVersion} · current main source</a>
             </div>
 
             <div className="terminal-window" role="img" aria-label="Yuki editor preview with a file explorer, highlighted Python code, and a Git status bar">
@@ -137,7 +139,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="section-label">02 / getting started</p>
           <h2 id="install-title" className="section-heading">Install Yuki in one command.</h2>
-          <p className="mt-5 text-sm leading-7 text-yuki-muted">Install on macOS or Linux, then run <code className="text-yuki-accent">stdedit</code> to open Yuki.</p>
+          <p className="mt-5 text-sm leading-7 text-yuki-muted">Install on macOS or Linux, then run <code className="text-yuki-accent">yuki</code> to open Yuki.</p>
           <div className="terminal-window mt-8">
             <div className="terminal-header">
               <Terminal size={16} className="text-yuki-accent" aria-hidden="true" />
