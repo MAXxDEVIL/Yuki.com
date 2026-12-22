@@ -14,7 +14,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "YUKI.ide — Zero-Dependency Terminal Text Editor",
+  title: "YUKI IDE",
+  applicationName: "YUKI IDE",
+  appleWebApp: { title: "YUKI IDE" },
+  icons: {
+    icon: [
+      { url: "/yuki-favicon-v1.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/yuki-icon-32-v1.png", sizes: "32x32", type: "image/png" },
+      { url: "/yuki-icon-v1.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/yuki-apple-touch-icon-v1.png", sizes: "180x180", type: "image/png" }],
+  },
   description:
     `YUKI v${yukiVersion}: a terminal editor with no external Python packages, ${languages.length} language and file-format modes, 15 themes, Git integration, and optional native acceleration.`,
   keywords: ["terminal", "text editor", "python", "TUI", "code editor", "IDE"],

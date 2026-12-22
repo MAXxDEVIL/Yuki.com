@@ -39,7 +39,6 @@ Yuki.com/
     │   ├── layout.tsx                # Root layout: fonts, ThemeProvider, Navbar, games, Footer
     │   ├── page.tsx                  # Home page
     │   ├── globals.css               # Theme tokens + shared UI/game styles
-    │   ├── favicon.ico
     │   └── docs/
     │       ├── layout.tsx            # Docs shell + sidebar navigation
     │       ├── page.tsx              # Docs overview
