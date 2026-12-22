@@ -92,9 +92,17 @@ export default function GettingStartedPage() {
 
       {/* Requirements */}
       <p className="mt-3 pl-4 font-mono text-xs text-yuki-muted">
-        The current source implementation of yuki update prints reinstall guidance; it does
-        not download an update itself. Rerun the installer for the latest available binary.
-        For a source checkout, run git pull, then cd core and make install.
+        yuki update checks for a newer stable release and verifies its archive against
+        SHA256SUMS before replacing the launcher. Only y or Y confirms; Enter cancels.
+        Updating a source installation switches its managed launcher aliases to the standalone
+        release, leaving the checkout unchanged. Restart after updating. If no release is
+        published, the installation is left alone. To keep a source installation, run
+        git pull, then cd core and make install.
+      </p>
+      <p className="mt-3 pl-4 font-mono text-xs text-yuki-muted">
+        yuki uninstall removes the verified launcher and managed aliases after confirmation,
+        keeping your checkout, virtual environment, documents, and settings. Save edits first.
+        Both actions are also available in Settings → APPLICATION; the current session stays open.
       </p>
       <h2 className="mt-6 text-lg font-bold font-mono text-yuki-accent">◆ SOURCE INSTALL</h2>
       <pre className="mt-3 ml-4 overflow-x-auto gb-border bg-yuki-surface p-4 font-mono text-xs"><code>{"git clone https://github.com/the-priyankaa/YUKI-ide.git\ncd YUKI-ide/core\nmake install"}</code></pre>

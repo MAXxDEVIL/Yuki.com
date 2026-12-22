@@ -11,9 +11,11 @@ Website for [YUKI.ide](https://github.com/the-priyankaa/YUKI-ide) — a zero-dep
 
 ## File structure
 
-Editor information is verified against [YUKI main at dc21a11](https://github.com/the-priyankaa/YUKI-ide/tree/dc21a11).
-The source version is **0.1.1**, with **55 language and file-format modes**
+Editor information is verified against [YUKI main at 63e4aea](https://github.com/the-priyankaa/YUKI-ide/tree/63e4aeafc8603365c9c4f1d766542ea825331cd6).
+The source version is **0.1.3**, with **55 language and file-format modes**
 (including plaintext fallback), 15 themes, and optional C/Rust acceleration.
+The site also documents the integrated terminal/code runner, optional LSP, and
+confirmed update/uninstall actions.
 `src/data/yuki.ts` holds the shared version, source reference, and complete language list;
 homepage, metadata, and docs use it to keep counts consistent. Main-branch features may
 differ from published binaries. The upstream README's 17-language count is stale.
@@ -49,6 +51,8 @@ Yuki.com/
     │       │   ├── git/page.tsx
     │       │   ├── image-viewer/page.tsx
     │       │   ├── quick-open/page.tsx
+    │       │   ├── terminal/page.tsx
+    │       │   ├── lsp/page.tsx
     │       │   ├── syntax-highlighting/page.tsx
     │       │   └── themes/page.tsx
     │       ├── keybindings/page.tsx

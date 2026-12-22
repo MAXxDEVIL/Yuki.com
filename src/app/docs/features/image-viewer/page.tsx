@@ -3,7 +3,7 @@ export default function ImageViewerPage() {
     <div>
       <h1 className="text-3xl font-bold tracking-tight">Image Viewer</h1>
       <p className="mt-3 text-lg text-yuki-muted">
-        Open images directly in your terminal with full rendering support.
+        Images open in the default browser. Use Ctrl-\ to open the in-terminal viewer on demand.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">Supported Formats</h2>
@@ -70,9 +70,11 @@ export default function ImageViewerPage() {
         </div>
       </div>
 
-      <h2 className="mt-8 text-xl font-semibold">Auto-Open</h2>
+      <h2 className="mt-8 text-xl font-semibold">Opening Images</h2>
       <p className="mt-2 text-yuki-muted">
-        Opening an image file shows the viewer immediately. You can toggle back to the raw byte buffer with <code className="text-yuki-green">Ctrl+\</code>.
+        Opening an image file launches the default browser and leaves an inert placeholder
+        buffer in the editor. Press <code className="text-yuki-green">Ctrl-\</code> for the
+        terminal viewer; q or Esc leaves it. Available formats depend on the terminal graphics protocol.
       </p>
     </div>
   );

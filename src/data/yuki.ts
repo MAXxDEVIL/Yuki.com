@@ -1,6 +1,6 @@
-// Verified against YUKI-ide main at dc21a11 (version.py and languages/schema.py + extra.py).
-export const yukiVersion = "0.1.1";
-export const yukiSource = "https://github.com/the-priyankaa/YUKI-ide/tree/dc21a11";
+// Verified against YUKI-ide main at 63e4aea (version.py and languages/schema.py + extra.py).
+export const yukiVersion = "0.1.3";
+export const yukiSource = "https://github.com/the-priyankaa/YUKI-ide/tree/63e4aeafc8603365c9c4f1d766542ea825331cd6";
 
 export const languages = [
   { name: "Python", ext: ".py, .pyw" },

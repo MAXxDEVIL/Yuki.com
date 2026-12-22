@@ -33,6 +33,11 @@ export default function ConfigurationPage() {
       </div>
 
       <h2 className="mt-8 text-xl font-semibold">Auto-Save Modes</h2>
+      <p className="mt-3 text-yuki-muted">
+        Terminal commands, shells, and environment overrides use <code>~/.config/stdedit/run.json</code>,
+        never workspace configuration. See the <a href="/docs/features/terminal" className="text-yuki-accent hover:underline">terminal guide</a>.
+        LSP is optional and can be disabled with <code>STDEDIT_LSP=0</code>.
+      </p>
       <ul className="mt-4 space-y-2 text-yuki-muted">
         <li className="flex items-start gap-2">
           <span className="text-yuki-accent">→</span>
@@ -85,6 +90,13 @@ export default function ConfigurationPage() {
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">Accessing Settings</h2>
+      <p className="mt-2 text-yuki-muted">
+        APPLICATION includes Check for Updates and Uninstall YUKI. Select an action and press
+        Enter or Space; only y/Y confirms, and Enter cancels the confirmation. Updates verify
+        the release archive against SHA256SUMS, replace the launcher and managed aliases,
+        and require a restart. Uninstall keeps settings, documents, checkout, and virtual
+        environment; save edits first. The current session stays open.
+      </p>
       <p className="mt-2 text-yuki-muted">
         Auto-save, theme, and font family start collapsed. Space, Enter, or a header click
         expands a section; opening another closes the previous one. Space activates an

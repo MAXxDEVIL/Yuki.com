@@ -22,6 +22,8 @@ const docSections = [
       { href: "/docs/features/image-viewer", label: "Image Viewer" },
       { href: "/docs/features/ai-completions", label: "AI Completions" },
       { href: "/docs/features/quick-open", label: "Quick Open" },
+      { href: "/docs/features/terminal", label: "Terminal & Runner" },
+      { href: "/docs/features/lsp", label: "Language Servers" },
     ],
   },
   {

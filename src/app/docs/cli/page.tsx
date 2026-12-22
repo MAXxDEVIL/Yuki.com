@@ -84,11 +84,11 @@ export default function CLIPage() {
             </tr>
             <tr className="border-b border-yuki-border/50">
               <td className="px-4 py-2 font-mono text-xs text-yuki-green">yuki update</td>
-              <td className="px-4 py-2 text-yuki-muted">Print update/reinstall guidance in the current source implementation</td>
+              <td className="px-4 py-2 text-yuki-muted">Check for a newer stable release; after confirmation, verify SHA256SUMS and replace the local launcher</td>
             </tr>
             <tr>
               <td className="px-4 py-2 font-mono text-xs text-yuki-green">yuki uninstall</td>
-              <td className="px-4 py-2 text-yuki-muted">Remove ~/.local/bin/yuki; source installs use make uninstall from core/</td>
+              <td className="px-4 py-2 text-yuki-muted">Confirm removal of the verified local launcher and managed aliases; keep checkout, virtual environment, documents, and settings</td>
             </tr>
           </tbody>
         </table>

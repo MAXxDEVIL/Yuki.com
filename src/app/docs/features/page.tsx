@@ -216,14 +216,24 @@ export default function FeaturesPage() {
 
         {/* Run Current File */}
         <section>
-          <h2 className="text-2xl font-semibold">Run Current File</h2>
+          <h2 className="text-2xl font-semibold">Integrated Terminal &amp; Code Runner</h2>
           <p className="mt-2 text-yuki-muted">
-            Press <code className="text-yuki-green">F5</code> or <code className="text-yuki-green">Ctrl-Enter</code> to launch the current file in an external terminal with the right runtime per extension (Python, Node/tsx, gcc/g++, rustc, go, etc.). Output is indented inside a boxed frame with exit status.
+            F5 runs the current file in the integrated terminal; F6 compiles and F7 restarts.
+            The panel includes tabs, split panes, ANSI colors, and 2,000 lines of scrollback.
+            Ctrl-Enter retains the external-terminal runner.
           </p>
           <p className="mt-2 text-yuki-muted">
-            Long command and file lines wrap inside the frame. The bottom bar shows the exit
-            code; press r to rerun or Enter to close. Interactive/curses programs are not
-            rendered through the output pipe.
+            Commands and environment overrides are read only from ~/.config/stdedit/run.json.
+            <a href="/docs/features/terminal" className="text-yuki-accent hover:underline"> Read the terminal guide.</a>
+          </p>
+        </section>
+        <section>
+          <h2 className="text-2xl font-semibold">Language Servers</h2>
+          <p className="mt-2 text-yuki-muted">
+            Optional LSP servers add diagnostics, completions, hover, definitions, references,
+            rename, signature help, formatting, and quick fixes. Missing servers leave local
+            suggestions available. STDEDIT_LSP=0 disables LSP.
+            <a href="/docs/features/lsp" className="text-yuki-accent hover:underline"> See servers and shortcuts.</a>
           </p>
         </section>
       </div>
