@@ -37,6 +37,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/docs/news" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
+                  → News
+                </Link>
+              </li>
+              <li>
                 <Link href="/docs/keybindings" className="font-mono text-xs text-yuki-muted hover:text-yuki-accent transition-colors">
                   → Keybindings
                 </Link>

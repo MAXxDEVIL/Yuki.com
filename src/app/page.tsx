@@ -159,6 +159,57 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section id="news" className="border-t border-yuki-border py-20 sm:py-28" aria-labelledby="news-title">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="section-label">03 / news</p>
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <h2 id="news-title" className="section-heading">Latest updates.</h2>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-yuki-muted">
+                Brief notes from the current YUKI main source (v{yukiVersion}).
+              </p>
+            </div>
+            <Link href="/docs/news" className="inline-flex min-h-11 items-center gap-2 text-sm text-yuki-accent hover:underline">
+              All news <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-8 space-y-4">
+            <div className="gb-border bg-yuki-surface/20 p-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-mono text-sm font-bold text-yuki-accent">v0.1.3</span>
+                <span className="font-mono text-xs text-yuki-muted">2026-12-21</span>
+                <span className="font-mono text-xs text-yuki-muted">Application update/uninstall</span>
+              </div>
+              <p className="mt-3 font-mono text-xs text-yuki-muted">&gt; Confirmed update/uninstall flows, SHA256-verified release updates, and current main-source docs/features.</p>
+            </div>
+            <div className="gb-border bg-yuki-surface/20 p-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-mono text-sm font-bold text-yuki-accent">v0.1.2</span>
+                <span className="font-mono text-xs text-yuki-muted">2026-12-21</span>
+                <span className="font-mono text-xs text-yuki-muted">Integrated terminal</span>
+              </div>
+              <p className="mt-3 font-mono text-xs text-yuki-muted">&gt; Embedded PTY terminal, bounded scrollback, and in-editor run/compile support.</p>
+            </div>
+            <div className="gb-border bg-yuki-surface/20 p-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-mono text-sm font-bold text-yuki-accent">v0.1.1</span>
+                <span className="font-mono text-xs text-yuki-muted">2026-12-20</span>
+                <span className="font-mono text-xs text-yuki-muted">Refactor</span>
+              </div>
+              <p className="mt-3 font-mono text-xs text-yuki-muted">&gt; Code structure refactor and maintainability updates.</p>
+            </div>
+            <div className="gb-border bg-yuki-surface/20 p-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-mono text-sm font-bold text-yuki-accent">v0.1.0</span>
+                <span className="font-mono text-xs text-yuki-muted">2026-12-20</span>
+                <span className="font-mono text-xs text-yuki-muted">Rust integration</span>
+              </div>
+              <p className="mt-3 font-mono text-xs text-yuki-muted">&gt; Rust integration groundwork, performance benchmarks, and CI/CD updates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

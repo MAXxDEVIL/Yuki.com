@@ -9,6 +9,7 @@ const docSections = [
     items: [
       { href: "/docs", label: "Overview" },
       { href: "/docs/getting-started", label: "Getting Started" },
+      { href: "/docs/news", label: "News" },
     ],
   },
   {

@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/docs/getting-started", label: "Install" },
   { href: "/docs/features", label: "Features" },
   { href: "/docs/keybindings", label: "Shortcuts" },
+  { href: "/docs/news", label: "News" },
 ];
 
 export default function Navbar() {

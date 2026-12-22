@@ -88,6 +88,18 @@ export default function DocsPage() {
             Command-line options and usage.
           </p>
         </Link>
+
+        <Link
+          href="/docs/news"
+          className="gb-border p-5 transition-all hover:border-yuki-accent hover:shadow-[0_0_15px_var(--glow)] bg-yuki-surface/20"
+        >
+          <h3 className="font-mono text-sm font-bold text-yuki-accent lcd-glow tracking-wider">
+                  News
+          </h3>
+          <p className="mt-1 font-mono text-xs text-yuki-muted">
+            Brief notes on the latest YUKI updates.
+          </p>
+        </Link>
       </div>
     </div>
   );
