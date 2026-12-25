@@ -1,4 +1,4 @@
-import { yukiSource, yukiVersion } from "@/data/yuki";
+import { yukiVersion } from "@/data/yuki";
 
 type Update = {
   version: string;
@@ -10,10 +10,21 @@ type Update = {
 
 const updates: Update[] = [
   {
+    version: "v0.1.4",
+    date: "2026-12-23",
+    title: "30 new language modes",
+    source: "https://github.com/the-priyankaa/YUKI-ide/tree/717f95d4f0e9a4fbc0d9843339d0656b4375b813",
+    points: [
+      "Expanded to 85 modes: 84 languages and file formats plus plaintext.",
+      "Added highlighting, local keyword completions, and indentation rules for 30 languages, including GDScript, GLSL, WGSL, Protobuf, Prisma, Nix, CUDA, and WAT. See the syntax-highlighting guide for the complete catalog.",
+      "Added language detection, highlighting, completion, and indentation tests; corrected the macOS symlink identity test.",
+    ],
+  },
+  {
     version: "v0.1.3",
     date: "2026-12-21",
-    title: "Current main source",
-    source: yukiSource,
+    title: "Application update/uninstall",
+    source: "https://github.com/the-priyankaa/YUKI-ide/tree/63e4aeafc8603365c9c4f1d766542ea825331cd6",
     points: [
       "Integrated terminal and code runner: run, compile, restart, tabs, split panes, and scrollback (F5/F6/F7, Ctrl-`).",
       "Optional LSP support for diagnostics, completion, hover, definition, references, rename, formatting, and quick fixes.",

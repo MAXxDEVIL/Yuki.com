@@ -12,7 +12,7 @@ export default function DocsPage() {
         YUKI v{yukiVersion}: a terminal editor with no external Python packages and optional C/Rust acceleration.
       </p>
       <p className="mt-3 text-sm text-yuki-muted">
-        Documentation checked against <a href={yukiSource} className="text-yuki-accent hover:underline">main at 63e4aea</a>.
+        Documentation checked against <a href={yukiSource} className="text-yuki-accent hover:underline">main at 717f95d</a>.
         The source version remains {yukiVersion}; main-branch features may differ from packaged releases.
       </p>
 

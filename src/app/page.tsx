@@ -177,6 +177,14 @@ export default function Home() {
           <div className="mt-8 space-y-4">
             <div className="gb-border bg-yuki-surface/20 p-5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-mono text-sm font-bold text-yuki-accent">v0.1.4</span>
+                <span className="font-mono text-xs text-yuki-muted">2026-12-23</span>
+                <span className="font-mono text-xs text-yuki-muted">30 new language modes</span>
+              </div>
+              <p className="mt-3 font-mono text-xs text-yuki-muted">&gt; 85 modes with new highlighting, local completions, and indentation rules, plus expanded language tests and a macOS symlink test fix.</p>
+            </div>
+            <div className="gb-border bg-yuki-surface/20 p-5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-mono text-sm font-bold text-yuki-accent">v0.1.3</span>
                 <span className="font-mono text-xs text-yuki-muted">2026-12-21</span>
                 <span className="font-mono text-xs text-yuki-muted">Application update/uninstall</span>

@@ -1,6 +1,6 @@
-// Verified against YUKI-ide main at 63e4aea (version.py and languages/schema.py + extra.py).
-export const yukiVersion = "0.1.3";
-export const yukiSource = "https://github.com/the-priyankaa/YUKI-ide/tree/63e4aeafc8603365c9c4f1d766542ea825331cd6";
+// Verified against YUKI-ide main at 717f95d (version.py and languages/schema.py + extra.py).
+export const yukiVersion = "0.1.4";
+export const yukiSource = "https://github.com/the-priyankaa/YUKI-ide/tree/717f95d4f0e9a4fbc0d9843339d0656b4375b813";
 
 export const languages = [
   { name: "Python", ext: ".py, .pyw" },
@@ -57,5 +57,35 @@ export const languages = [
   { name: "CMake", ext: ".cmake, CMakeLists.txt" },
   { name: "Terraform", ext: ".tf, .tfvars" },
   { name: "LaTeX", ext: ".tex, .sty, .cls" },
+  { name: "D", ext: ".d, .di" },
+  { name: "Clojure", ext: ".clj, .cljs, .cljc, .edn" },
+  { name: "LESS", ext: ".less" },
+  { name: "GDScript", ext: ".gd, .gdscript" },
+  { name: "GLSL", ext: ".glsl, .vert, .frag, .geom, .tesc, .tese, .comp, .vsh, .fsh" },
+  { name: "WGSL", ext: ".wgsl" },
+  { name: "Protobuf", ext: ".proto" },
+  { name: "Prisma", ext: ".prisma" },
+  { name: "Haxe", ext: ".hx" },
+  { name: "Vala", ext: ".vala, .vapi" },
+  { name: "Crystal", ext: ".cr" },
+  { name: "AWK", ext: ".awk, .gawk, .mawk" },
+  { name: "Fortran", ext: ".f, .for, .ftn, .f77, .f90, .f95, .f03, .f08, .f18" },
+  { name: "COBOL", ext: ".cob, .cbl, .cpy, .cobol" },
+  { name: "Pascal", ext: ".pas, .pp, .dpr, .lpr" },
+  { name: "Ada", ext: ".adb, .ads, .ada" },
+  { name: "Lisp", ext: ".lisp, .lsp, .cl, .asd" },
+  { name: "Scheme", ext: ".scm, .ss, .sld" },
+  { name: "Racket", ext: ".rkt, .rktl, .rktd" },
+  { name: "Elm", ext: ".elm" },
+  { name: "PureScript", ext: ".purs" },
+  { name: "ReasonML", ext: ".re, .rei" },
+  { name: "ReScript", ext: ".res, .resi" },
+  { name: "Nix", ext: ".nix" },
+  { name: "Dhall", ext: ".dhall" },
+  { name: "VHDL", ext: ".vhd, .vhdl" },
+  { name: "Verilog", ext: ".v, .vh" },
+  { name: "SystemVerilog", ext: ".sv, .svh" },
+  { name: "CUDA", ext: ".cu, .cuh" },
+  { name: "WAT", ext: ".wat, .wast" },
   { name: "Plaintext", ext: "Fallback for unrecognized files" },
 ];

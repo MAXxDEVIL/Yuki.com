@@ -11,14 +11,16 @@ Website for [YUKI.ide](https://github.com/the-priyankaa/YUKI-ide) — a zero-dep
 
 ## File structure
 
-Editor information is verified against [YUKI main at 63e4aea](https://github.com/the-priyankaa/YUKI-ide/tree/63e4aeafc8603365c9c4f1d766542ea825331cd6).
-The source version is **0.1.3**, with **55 language and file-format modes**
+Editor information is verified against [YUKI main at 717f95d](https://github.com/the-priyankaa/YUKI-ide/tree/717f95d4f0e9a4fbc0d9843339d0656b4375b813).
+The source version is **0.1.4**, with **85 language and file-format modes**
 (including plaintext fallback), 15 themes, and optional C/Rust acceleration.
 The site also documents the integrated terminal/code runner, optional LSP, and
 confirmed update/uninstall actions.
 `src/data/yuki.ts` holds the shared version, source reference, and complete language list;
 homepage, metadata, and docs use it to keep counts consistent. Main-branch features may
-differ from published binaries. The upstream README's 17-language count is stale.
+differ from published binaries. Version 0.1.4 adds 30 modes with highlighting,
+local keyword completions, and indentation rules. Brief version history appears
+on the homepage and at `/docs/news`.
 
 ```text
 Yuki.com/
